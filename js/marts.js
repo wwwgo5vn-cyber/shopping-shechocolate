@@ -15,6 +15,23 @@
     });
   }
 
+  function phoneHref(value) {
+    var digits = String(value || "").replace(/\D/g, "");
+    if (digits.charAt(0) === "0") digits = "84" + digits.slice(1);
+    return "tel:+" + digits;
+  }
+
+  function visitFooter() {
+    return (
+      '<footer class="visit-foot"><strong>' + esc(L.footerCompany) + "</strong>" +
+      "<p>" + esc(L.footerLicense) + "</p>" +
+      "<p>" + esc(L.footerTax) + "</p>" +
+      '<p><a href="' + esc(phoneHref(L.footerPhone)) + '">' + esc(L.footerPhone) + "</a></p>" +
+      "<p>" + esc(L.footerAddress) + "</p>" +
+      '<p><a href="mailto:' + esc(L.footerEmail) + '">' + esc(L.footerEmail) + "</a></p></footer>"
+    );
+  }
+
   function distanceMeters(from, to) {
     var earth = 6371000;
     var lat1 = from.lat * Math.PI / 180;
@@ -113,7 +130,7 @@
       '<div class="tag-row">' + chips + "</div>" +
       '<button class="near-rank" type="button" data-near="1"' + (locating ? " disabled" : "") + ">" + esc(locating ? L.locating : L.nearRank) + "</button>" +
       notes +
-      '<div class="place-list">' + cards + "</div></main></div>";
+      '<div class="place-list">' + cards + "</div></main>" + visitFooter() + "</div>";
   }
 
   app.addEventListener("click", function (event) {

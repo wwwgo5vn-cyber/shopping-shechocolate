@@ -21,6 +21,19 @@ function money(amount) {
   return new Intl.NumberFormat("vi-VN").format(amount);
 }
 
+function footerHtml(L) {
+  var digits = String(L.footerPhone || "").replace(/\D/g, "");
+  if (digits.charAt(0) === "0") digits = "84" + digits.slice(1);
+  return (
+    '<footer class="visit-foot"><strong>' + esc(L.footerCompany) + "</strong>" +
+    "<p>" + esc(L.footerLicense) + "</p>" +
+    "<p>" + esc(L.footerTax) + "</p>" +
+    '<p><a href="tel:+' + esc(digits) + '">' + esc(L.footerPhone) + "</a></p>" +
+    "<p>" + esc(L.footerAddress) + "</p>" +
+    '<p><a href="mailto:' + esc(L.footerEmail) + '">' + esc(L.footerEmail) + "</a></p></footer>"
+  );
+}
+
 function labels() {
   return readWindow(path.join(root, "constants", "visit-labels.js")).VISIT_LABELS;
 }
@@ -42,16 +55,16 @@ function shePage() {
     '    <link rel="preconnect" href="https://fonts.googleapis.com" />',
     '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
     '    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />',
-    '    <link rel="stylesheet" href="/constants/tokens.css?v=2" />',
-    '    <link rel="stylesheet" href="/css/visit.css?v=10" />',
-    '    <link rel="stylesheet" href="/css/store.css?v=6" />',
+    '    <link rel="stylesheet" href="/constants/tokens.css?v=6" />',
+    '    <link rel="stylesheet" href="/css/visit.css?v=14" />',
+    '    <link rel="stylesheet" href="/css/store.css?v=12" />',
     "  </head>",
     "  <body>",
     '    <div id="app"></div>',
     '    <script src="/constants/labels.js?v=8"></script>',
-    '    <script src="/constants/visit-labels.js?v=13"></script>',
+    '    <script src="/constants/visit-labels.js?v=14"></script>',
     '    <script src="/constants/places.js"></script>',
-    '    <script src="/js/shop-loader.js?v=10"></script>',
+    '    <script src="/js/shop-loader.js?v=14"></script>',
     "  </body>",
     "</html>",
     ""
@@ -139,9 +152,9 @@ function introPage(place) {
     '    <link rel="preconnect" href="https://fonts.googleapis.com" />',
     '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
     '    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />',
-    '    <link rel="stylesheet" href="/constants/tokens.css?v=2" />',
-    '    <link rel="stylesheet" href="/css/visit.css?v=10" />',
-    '    <link rel="stylesheet" href="/css/intro.css?v=4" />',
+    '    <link rel="stylesheet" href="/constants/tokens.css?v=6" />',
+    '    <link rel="stylesheet" href="/css/visit.css?v=14" />',
+    '    <link rel="stylesheet" href="/css/intro.css?v=6" />',
     "  </head>",
     "  <body>",
     '    <article class="intro">',
@@ -161,6 +174,7 @@ function introPage(place) {
     '        <h2 class="intro-goods">' + esc(L.introGoods) + "</h2>",
     "        " + goodsHtml(shop.SHE_CATALOG, shopLabels, L),
     "      </main>",
+    "      " + footerHtml(L),
     "    </article>",
     "  </body>",
     "</html>",

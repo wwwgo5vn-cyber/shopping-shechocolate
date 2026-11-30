@@ -24,9 +24,17 @@
 
   function shell(title, body) {
     document.title = title;
+    var phone = "tel:+84" + String(L.footerPhone || "").replace(/\D/g, "").replace(/^0/, "");
+    var footer =
+      '<footer class="visit-foot"><strong>' + esc(L.footerCompany) + "</strong>" +
+      "<p>" + esc(L.footerLicense) + "</p>" +
+      "<p>" + esc(L.footerTax) + "</p>" +
+      '<p><a href="' + esc(phone) + '">' + esc(L.footerPhone) + "</a></p>" +
+      "<p>" + esc(L.footerAddress) + "</p>" +
+      '<p><a href="mailto:' + esc(L.footerEmail) + '">' + esc(L.footerEmail) + "</a></p></footer>";
     document.getElementById("app").innerHTML =
       '<div class="visit"><header class="visit-bar"><a class="visit-brand" href="index.html"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a></header>" +
-      '<main class="visit-body"><h1 class="visit-title">' + esc(title) + "</h1>" + body + "</main></div>";
+      '<main class="visit-body"><h1 class="visit-title">' + esc(title) + "</h1>" + body + "</main>" + footer + "</div>";
   }
 
   function load(src) {
@@ -55,7 +63,7 @@
   load(place.storeData + "?v=6").then(function () {
     return load(place.catalog + "?v=6");
   }).then(function () {
-    return load("/js/app.js?v=8");
+    return load("/js/app.js?v=12");
   }).catch(function () {
     shell(place.name, '<p class="visit-lead">' + esc(L.shopSoonBody) + "</p>");
   });

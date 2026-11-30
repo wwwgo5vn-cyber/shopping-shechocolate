@@ -50,5 +50,11 @@ window.VISIT_LABELS = {
   shopSoonBody: "Cửa hàng này đã có trên bản đồ. Phần đặt hàng hiện khi đã dựng dữ liệu gian hàng.",
   missingTitle: "Không thấy cửa hàng",
   missingBody: "Mã cửa hàng không có trong danh sách.",
-  backHome: "Về trang chọn"
+  backHome: "Về trang chọn",
+  footerCompany: "CÔNG TY TNHH CÁNH NÂU",
+  footerLicense: "DKKD số: 3702214199, cấp tại Sở KH&ĐT Tỉnh Bình Dương",
+  footerTax: "Mã số thuế: 3702214199",
+  footerPhone: "0903.117.271",
+  footerAddress: "69 KDC Nam Thịnh, P. Dĩ An, TP. Hồ Chí Minh",
+  footerEmail: "info@shechocolate.com.vn"
 };

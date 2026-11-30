@@ -339,13 +339,19 @@
   }
 
   function renderHeader() {
+    var V = window.VISIT_LABELS || {};
     var count = cartCount();
+    var from = new URLSearchParams(window.location.search).get("from");
+    var homeHref = from === "marts" ? "/marts.html" : "/";
+    var brand = V.brand
+      ? '<a class="visit-brand" href="' + esc(homeHref) + '" data-action="visit-home"><img class="visit-flag" src="' + esc(V.flagImage) + '" alt="' + esc(V.flag) + '"><span>' + esc(V.brand) + "</span></a>"
+      : "";
     var search = state.searchOpen
       ? '<input id="search" class="search-input" type="search" placeholder="' + esc(L.header.searchPlaceholder) + '" value="' + esc(state.query) + '" />'
-      : '<h1 class="topbar-title">' + brandLogo(true) + "</h1>";
+      : "";
     return (
-      '<header class="topbar">' +
-      '<button class="icon-btn" type="button" data-action="back" aria-label="' + esc(L.header.back) + '">' + icon("back") + "</button>" +
+      '<header class="topbar' + (state.searchOpen ? " is-search" : "") + '">' +
+      brand +
       search +
       '<button class="icon-btn" type="button" data-action="search" aria-label="' + esc(state.searchOpen ? L.header.clearSearch : L.header.search) + '">' +
       icon(state.searchOpen ? "close" : "search") + "</button>" +
@@ -358,11 +364,12 @@
     return (
       '<div class="cover"></div><section class="store-card">' +
       '<div class="logo">' + brandLogo(false) + "</div>" +
+      '<div class="store-copy">' +
       "<h2 class=\"store-name\">" + esc(L.store.name) + "</h2>" +
       '<p class="muted">' + esc(L.store.kind) + " · " + esc(L.store.area) + "</p>" +
-      '<p class="muted">' + esc(L.store.delivery) + " · " + esc(L.store.fee) + "</p>" +
-      '<p class="muted">' + esc(L.store.hours) + "</p>" +
+      '<p class="muted">' + esc(L.store.delivery) + " · " + esc(L.store.fee) + " · " + esc(L.store.hours) + "</p>" +
       mapsLink() +
+      "</div>" +
       '<div class="promos">' +
       '<div class="promo"><strong>' + esc(L.store.promoShipTitle) + "</strong><span>" + esc(L.store.promoShipBody) + "</span></div>" +
       '<div class="promo"><strong>' + esc(L.store.promoPackTitle) + "</strong><span>" + esc(L.store.promoPackBody) + "</span></div>" +
@@ -552,6 +559,21 @@
     );
   }
 
+  function renderSiteFooter() {
+    var V = window.VISIT_LABELS;
+    if (!V || !V.footerCompany) return "";
+    var digits = String(V.footerPhone || "").replace(/\D/g, "");
+    if (digits.charAt(0) === "0") digits = "84" + digits.slice(1);
+    return (
+      '<footer class="visit-foot"><strong>' + esc(V.footerCompany) + "</strong>" +
+      "<p>" + esc(V.footerLicense) + "</p>" +
+      "<p>" + esc(V.footerTax) + "</p>" +
+      '<p><a href="tel:+' + esc(digits) + '">' + esc(V.footerPhone) + "</a></p>" +
+      "<p>" + esc(V.footerAddress) + "</p>" +
+      '<p><a href="mailto:' + esc(V.footerEmail) + '">' + esc(V.footerEmail) + "</a></p></footer>"
+    );
+  }
+
   function render() {
     var menuCol = document.querySelector(".menu-col");
     var detail = document.querySelector(".detail-layer");
@@ -562,7 +584,10 @@
     var selection = active && typeof active.selectionStart === "number" ? active.selectionStart : null;
 
     app.innerHTML =
+      '<div class="shop-page">' +
       '<div class="app' + (state.cart.length ? " has-cart" : "") + '">' + renderHeader() + renderStore() + '<div class="workspace">' + renderMenu() + renderDetail() + "</div></div>" +
+      renderSiteFooter() +
+      "</div>" +
       renderCartBar() + renderCartSheet() +
       (state.toast ? '<div class="toast" role="status">' + esc(state.toast) + "</div>" : "");
 
@@ -586,10 +611,15 @@
   app.addEventListener("click", function (event) {
     var target = event.target.closest("[data-action]");
     if (!target || !app.contains(target)) return;
+    if (target.tagName === "A") event.preventDefault();
     var action = target.getAttribute("data-action");
     if (action === "overlay" && event.target !== target) return;
 
-    if (action === "back") {
+    if (action === "visit-home") {
+      var fromHome = new URLSearchParams(window.location.search).get("from");
+      window.location.href = fromHome === "marts" ? "/marts.html" : "/";
+      return;
+    } else if (action === "back") {
       if (state.detailOpen && !isDesktop()) state.detailOpen = false;
       else if (state.searchOpen) {
         state.searchOpen = false;

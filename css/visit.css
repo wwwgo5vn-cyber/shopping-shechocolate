@@ -19,9 +19,11 @@ button {
 
 .visit {
   min-height: 100vh;
-  max-width: 880px;
+  max-width: var(--frame-w);
   margin: 0 auto;
   background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
 }
 
 .visit-bar {
@@ -32,6 +34,9 @@ button {
   padding: 0 var(--space-16);
   background: var(--color-brand);
   color: var(--color-inverse);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .visit-bar a {
@@ -58,6 +63,7 @@ button {
 }
 
 .visit-body {
+  flex: 1 0 auto;
   padding: var(--space-24) var(--space-16) var(--space-32);
 }
 
@@ -90,13 +96,38 @@ button {
 }
 
 .choice {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
   padding: var(--space-20);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  transform: translateY(calc(var(--space-2) * -1));
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.choice:active {
+  transform: translateY(0);
+}
+
+.choice-copy {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .choice strong {
@@ -104,11 +135,34 @@ button {
   font-size: 20px;
 }
 
-.choice span {
+.choice-copy span {
   display: block;
   margin-top: var(--space-8);
   color: var(--color-ink-secondary);
   line-height: 1.45;
+}
+
+.choice-go {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-inverse);
+  transition: transform 0.16s ease;
+}
+
+.choice-go svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.choice:hover .choice-go,
+.choice:focus-visible .choice-go {
+  transform: translateX(var(--space-4));
 }
 
 .choice-shop {
@@ -117,8 +171,23 @@ button {
   color: var(--color-inverse);
 }
 
-.choice-shop span {
+.choice-shop:hover,
+.choice-shop:focus-visible {
+  background: var(--color-brand-pressed);
+  border-color: var(--color-brand-pressed);
+}
+
+.choice-shop:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.choice-shop .choice-copy span {
   color: var(--color-cream);
+}
+
+.choice-shop .choice-go {
+  background: var(--color-inverse);
+  color: var(--color-brand);
 }
 
 .tag-row {
@@ -269,13 +338,39 @@ button {
   border: 1px solid var(--color-brand);
 }
 
+.visit-foot {
+  padding: var(--space-20) var(--space-16) var(--space-32);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.visit-foot strong {
+  display: block;
+  margin-bottom: var(--space-8);
+  color: var(--color-ink);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.visit-foot p {
+  margin: var(--space-4) 0 0;
+}
+
+.visit-foot a {
+  color: var(--color-brand-ink);
+  text-decoration: none;
+}
+
+.visit-foot a:hover,
+.visit-foot a:focus-visible {
+  text-decoration: underline;
+}
+
 .empty-tag {
   margin-top: var(--space-24);
   color: var(--color-ink-secondary);
-}
-
-.home {
-  max-width: 760px;
 }
 
 .home-photo {
@@ -337,5 +432,19 @@ button {
 
   .home-title {
     font-size: 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  body {
+    padding: var(--space-24) var(--space-16) var(--space-32);
+  }
+
+  .visit,
+  .intro,
+  .shop-page {
+    min-height: calc(100vh - var(--space-24) - var(--space-32));
+    border-radius: 0;
+    box-shadow: var(--shadow-sheet);
   }
 }
