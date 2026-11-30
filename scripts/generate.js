@@ -1,5 +1,6 @@
 var fs = require("fs");
 var path = require("path");
+var vm = require("vm");
 var ExcelJS = require("exceljs");
 var limits = require("./limits");
 var imageSize = require("./image-size").imageSize;
@@ -198,6 +199,63 @@ async function ensureOutletSheet(workbook) {
   }
 }
 
+function storeRow(sheet, code) {
+  var found = 0;
+  sheet.eachRow(function (row, rowNumber) {
+    if (cellString(row.getCell(1).value) === code) found = rowNumber;
+  });
+  return found;
+}
+
+function insertStoreRow(sheet, afterCode, values) {
+  var after = storeRow(sheet, afterCode);
+  if (after) sheet.spliceRows(after + 1, 0, values);
+  else sheet.addRow(values);
+  var written = sheet.getRow(after ? after + 1 : sheet.rowCount);
+  written.alignment = { vertical: "top", wrapText: true };
+  written.height = values[0] === "gioi_thieu" ? 72 : 32;
+  return true;
+}
+
+function guideHas(sheet, label) {
+  var found = false;
+  sheet.eachRow(function (row) {
+    if (cellString(row.getCell(1).value) === label) found = true;
+  });
+  return found;
+}
+
+async function ensureIntroRow(workbook) {
+  var sheet = workbook.getWorksheet("Cửa hàng");
+  if (!sheet) return;
+  var added = [];
+  if (!storeRow(sheet, "gioi_thieu")) {
+    insertStoreRow(sheet, "area", ["gioi_thieu", "", "Đoạn giới thiệu trên trang. Xuống dòng trong ô để tách đoạn. Để trống nếu chưa viết. Tối đa " + limits.LIMITS.store.gioi_thieu + " ký tự."]);
+    added.push("gioi_thieu");
+  }
+  if (!storeRow(sheet, "anh")) {
+    insertStoreRow(sheet, "area", ["anh", "", "Tên file ảnh cửa hàng trong thư mục images. Ví dụ vigift.jpg. Để trống nếu chưa có. Không ghi đường dẫn."]);
+    added.push("anh");
+  }
+  var guide = workbook.getWorksheet("Hướng dẫn");
+  if (guide && !guideHas(guide, "Ảnh đại diện")) {
+    var cover = guide.addRow(["Ảnh đại diện", "Sửa mã anh ở sheet Cửa hàng. Chỉ ghi tên file trong thư mục images, ví dụ vigift.jpg. Để trống nếu chưa có ảnh cửa hàng."]);
+    cover.alignment = { vertical: "top", wrapText: true };
+    added.push("hướng dẫn ảnh");
+  }
+  if (!added.length) return;
+  try {
+    await workbook.xlsx.writeFile(xlsxPath);
+    console.log("Đã thêm mã " + added.join(", ") + " vào data/shops/" + shopId + ".xlsx.");
+  } catch (error) {
+    if (error && error.code === "EBUSY") {
+      console.log("data/shops/" + shopId + ".xlsx đang mở. Đóng Excel rồi chạy lại npm run shop -- " + shopId + " để thêm ô ảnh đại diện.");
+    } else {
+      throw error;
+    }
+  }
+}
+
 async function main() {
   if (!fs.existsSync(xlsxPath)) {
     throw new Error(shopId
@@ -207,11 +265,12 @@ async function main() {
   var workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(xlsxPath);
   if (!shopId) await ensureOutletSheet(workbook);
+  if (shopId) await ensureIntroRow(workbook);
 
   var storeSheet = readSheet(workbook, "Cửa hàng");
   var categorySheet = readSheet(workbook, "Danh mục");
   var productSheet = readSheet(workbook, "Sản phẩm");
-  var faqSheet = readSheet(workbook, "Câu hỏi");
+  var faqSheet = shopId ? workbook.getWorksheet("Câu hỏi") : readSheet(workbook, "Câu hỏi");
   if (errors.length) return finish();
 
   var store = {};
@@ -226,10 +285,10 @@ async function main() {
       return;
     }
     tooLong("Cửa hàng", rowNumber, code, content, max);
-    if (code.indexOf("detail") === 0 && !content) fail("Cửa hàng", rowNumber, code + " không được để trống.");
+    if (!shopId && code.indexOf("detail") === 0 && !content) fail("Cửa hàng", rowNumber, code + " không được để trống.");
     store[code] = content;
   });
-  var fieldList = shopId ? limits.STORE_FIELDS.concat(limits.PLACE_FIELDS) : limits.STORE_FIELDS;
+  var fieldList = shopId ? limits.INTRO_STORE_FIELDS : limits.STORE_FIELDS;
   fieldList.forEach(function (field) {
     if (!Object.prototype.hasOwnProperty.call(store, field[0])) {
       errors.push("Cửa hàng: thiếu mã " + field[0] + ".");
@@ -247,6 +306,14 @@ async function main() {
   var placeLat = null;
   var placeLng = null;
   if (shopId) {
+    ["name", "kind", "area", "address"].forEach(function (code) {
+      if (!store[code]) errors.push("Cửa hàng: " + code + " không được để trống.");
+    });
+    if (store.anh && !/^[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/.test(store.anh)) {
+      errors.push("Cửa hàng: ảnh đại diện chỉ nhận tên file chữ thường, số, gạch ngang, đuôi jpg, jpeg, png hoặc webp.");
+    } else if (store.anh && !fs.existsSync(path.join(imageDir, store.anh))) {
+      errors.push("Cửa hàng: không thấy file images/" + store.anh + ".");
+    }
     if (store.maps && !/^https:\/\/.+/i.test(store.maps)) errors.push("Cửa hàng: maps phải bắt đầu bằng https:// hoặc để trống.");
     placeLat = coord(store.vi_do, -90, 90);
     placeLng = coord(store.kinh_do, -180, 180);
@@ -331,7 +398,7 @@ async function main() {
   var productHeaders = headerMap(productSheet);
   productSheet.eachRow(function (row, rowNumber) {
     if (rowNumber === 1) return;
-    var record = rowRecord(row, limits.PRODUCT_COLUMNS, productHeaders);
+    var record = rowRecord(row, shopId ? limits.INTRO_PRODUCT_COLUMNS : limits.PRODUCT_COLUMNS, productHeaders);
     var id = record.ma;
     if (!id || id === "GHI_CHU") return;
     record.row = rowNumber;
@@ -343,7 +410,7 @@ async function main() {
     tooLong("Sản phẩm", rowNumber, "Mô tả vị", record.mo_ta_vi, limits.LIMITS.product.tasting);
     if (!record.ten) fail("Sản phẩm", rowNumber, "Thiếu tên.");
     if (!record.mo_ta_ngan) fail("Sản phẩm", rowNumber, "Thiếu mô tả ngắn.");
-    if (!record.mo_ta_vi) fail("Sản phẩm", rowNumber, "Thiếu mô tả vị.");
+    if (!shopId && !record.mo_ta_vi) fail("Sản phẩm", rowNumber, "Thiếu mô tả vị.");
 
     if (record.gia === "") record.price = null;
     else if (!/^\d+$/.test(record.gia) || Number(record.gia) > 99999999) {
@@ -351,10 +418,17 @@ async function main() {
       record.price = null;
     } else record.price = Number(record.gia);
 
-    var packText = record.goi.toLowerCase();
-    if (packText === "có" || packText === "co") record.packs = true;
-    else if (packText === "không" || packText === "khong") record.packs = false;
-    else fail("Sản phẩm", rowNumber, "Cột Bán 1-3-6 gói chỉ nhận có hoặc không.");
+    if (shopId) {
+      record.packs = false;
+      record.mo_ta_vi = record.mo_ta_ngan;
+      record.kieu_hinh = "box";
+      record.mau = "gift";
+    } else {
+      var packText = record.goi.toLowerCase();
+      if (packText === "có" || packText === "co") record.packs = true;
+      else if (packText === "không" || packText === "khong") record.packs = false;
+      else fail("Sản phẩm", rowNumber, "Cột Bán 1-3-6 gói chỉ nhận có hoặc không.");
+    }
 
     record.categories = record.danh_muc.split(",").map(function (item) { return item.trim(); }).filter(Boolean);
     if (!record.categories.length) fail("Sản phẩm", rowNumber, "Thiếu danh mục.");
@@ -363,15 +437,15 @@ async function main() {
     });
 
     record.image = checkImage("Sản phẩm", rowNumber, record.anh);
-    if (limits.LIMITS.arts.indexOf(record.kieu_hinh) === -1) {
+    if (!shopId && limits.LIMITS.arts.indexOf(record.kieu_hinh) === -1) {
       fail("Sản phẩm", rowNumber, "Kiểu hình minh họa chỉ nhận jar, box hoặc pouch.");
     }
-    if (limits.LIMITS.tones.indexOf(record.mau) === -1) {
+    if (!shopId && limits.LIMITS.tones.indexOf(record.mau) === -1) {
       fail("Sản phẩm", rowNumber, "Màu minh họa không có trong danh sách.");
     }
 
-    var ingredients = limits.linesOf(record.thanh_phan);
-    var specs = limits.linesOf(record.quy_cach);
+    var ingredients = shopId ? [] : limits.linesOf(record.thanh_phan);
+    var specs = shopId ? [] : limits.linesOf(record.quy_cach);
     if (ingredients.length > limits.LIMITS.product.ingredientLines) {
       fail("Sản phẩm", rowNumber, "Thành phần có " + ingredients.length + " dòng, tối đa " + limits.LIMITS.product.ingredientLines + ".");
     }
@@ -421,7 +495,7 @@ async function main() {
   if (faqs.length > limits.LIMITS.faq.max) {
     errors.push("Câu hỏi: có " + faqs.length + " câu, tối đa " + limits.LIMITS.faq.max + ".");
   }
-  if (!faqs.length) errors.push("Câu hỏi: cần ít nhất một câu.");
+  if (!shopId && !faqs.length) errors.push("Câu hỏi: cần ít nhất một câu.");
 
   if (errors.length) return finish();
 
@@ -442,7 +516,13 @@ async function main() {
     })
   };
   var content = {
-    store: {
+    store: shopId ? {
+      name: store.name,
+      kind: store.kind,
+      area: store.area,
+      about: store.gioi_thieu || "",
+      image: store.anh || ""
+    } : {
       name: store.name,
       mark: store.mark,
       kind: store.kind,
@@ -468,21 +548,26 @@ async function main() {
     };
   });
 
-  var detailLabels = {
-    availabilityTitle: store.detailStockTitle,
-    availabilityAction: store.detailStockPlace,
-    deliveryTitle: store.detailShipTitle,
-    deliveryBody: store.detailShipBody,
-    deliveryPrice: store.detailShipPrice,
-    deliveryNote: store.detailShipNote,
-    pickupTitle: store.detailPickupTitle,
-    pickupBody: store.detailPickupBody,
-    serviceTitle: store.detailServiceTitle,
-    serviceBody: store.detailServiceBody
-  };
-  var detailJs = Object.keys(detailLabels).map(function (key) {
-    return "window.SHE_LABELS." + key + " = " + JSON.stringify(detailLabels[key]) + ";\n";
-  }).join("");
+  var detailJs = "";
+  if (shopId) {
+    detailJs = "window.SHE_LABELS.pickupBody = " + JSON.stringify(store.address || "") + ";\n";
+  } else {
+    var detailLabels = {
+      availabilityTitle: store.detailStockTitle,
+      availabilityAction: store.detailStockPlace,
+      deliveryTitle: store.detailShipTitle,
+      deliveryBody: store.detailShipBody,
+      deliveryPrice: store.detailShipPrice,
+      deliveryNote: store.detailShipNote,
+      pickupTitle: store.detailPickupTitle,
+      pickupBody: store.detailPickupBody,
+      serviceTitle: store.detailServiceTitle,
+      serviceBody: store.detailServiceBody
+    };
+    detailJs = Object.keys(detailLabels).map(function (key) {
+      return "window.SHE_LABELS." + key + " = " + JSON.stringify(detailLabels[key]) + ";\n";
+    }).join("");
+  }
   var banner = shopId
     ? "/* Tạo bởi npm run shop -- " + shopId + ". Sửa data/shops/" + shopId + ".xlsx rồi chạy lại, đừng sửa file này. */\n"
     : "/* Tạo bởi npm run generate. Sửa data/gian-hang.xlsx rồi chạy lại, đừng sửa file này. */\n";
@@ -495,7 +580,7 @@ async function main() {
   };
   var placeJs = "";
   if (shopId) {
-    var place = { name: store.name, address: store.detailPickupBody, area: store.area || "" };
+    var place = { name: store.name, address: store.address || store.detailPickupBody || "", area: store.area || "" };
     if (store.maps) place.mapsUrl = store.maps;
     if (placeLat != null && placeLng != null && !Number.isNaN(placeLat) && !Number.isNaN(placeLng)) {
       place.lat = placeLat;
@@ -522,6 +607,67 @@ async function main() {
       placeJs
   );
   console.log((shopId ? "Đã dựng gian hàng " + shopId + ": " : "Đã dựng ") + products.length + " món, " + categories.length + " danh mục.");
+  if (shopId && shopId !== "she-chocolate") {
+    require("./write-store-pages.js").writeIntro(shopId);
+    await syncPlaceCover(shopId, store.anh || "");
+  }
+}
+
+async function syncPlaceCover(id, image) {
+  var file = path.join(root, "constants", "places.js");
+  if (fs.existsSync(file)) {
+    var src = fs.readFileSync(file, "utf8");
+    var sandbox = { window: {} };
+    vm.createContext(sandbox);
+    vm.runInContext(src, sandbox);
+    var places = sandbox.window.VISIT_PLACES || [];
+    var tags = sandbox.window.VISIT_TAGS || [];
+    var found = false;
+    places.forEach(function (place) {
+      if (place.id !== id) return;
+      found = true;
+      if (image && fs.existsSync(path.join(imageDir, image))) place.image = image;
+      else delete place.image;
+    });
+    if (found) {
+      fs.writeFileSync(
+        file,
+        "/* Tạo bởi npm run marts. Sửa data/marts.xlsx rồi chạy lại, đừng sửa file này. */\n" +
+          "window.VISIT_TAGS = " + JSON.stringify(tags, null, 2) + ";\n\n" +
+          "window.VISIT_PLACES = " + JSON.stringify(places, null, 2) + ";\n"
+      );
+    }
+  }
+  var martsPath = path.join(root, "data", "marts.xlsx");
+  if (!fs.existsSync(martsPath)) return;
+  var workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(martsPath);
+  var sheet = workbook.getWorksheet("Danh sách");
+  if (!sheet) return;
+  var header = {};
+  sheet.getRow(1).eachCell(function (cell, columnNumber) {
+    header[cellString(cell.value)] = columnNumber;
+  });
+  if (!header["Ảnh"] || !header["Mã"]) return;
+  var updated = false;
+  sheet.eachRow(function (row, rowNumber) {
+    if (rowNumber === 1) return;
+    if (cellString(row.getCell(header["Mã"]).value) !== id) return;
+    var next = image || "";
+    if (cellString(row.getCell(header["Ảnh"]).value) === next) return;
+    row.getCell(header["Ảnh"]).value = next;
+    updated = true;
+  });
+  if (!updated) return;
+  try {
+    await workbook.xlsx.writeFile(martsPath);
+  } catch (error) {
+    if (error && error.code === "EBUSY") {
+      console.log("data/marts.xlsx đang mở. Đóng Excel rồi chạy lại npm run shop -- " + id + " để ghi ảnh vào cột Ảnh.");
+    } else {
+      throw error;
+    }
+  }
 }
 
 function finish() {

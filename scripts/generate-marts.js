@@ -1,5 +1,6 @@
 var fs = require("fs");
 var path = require("path");
+var vm = require("vm");
 var ExcelJS = require("exceljs");
 var limits = require("./limits");
 
@@ -24,6 +25,25 @@ function cellString(value) {
 
 function fail(row, message) {
   errors.push("Danh sách dòng " + row + ": " + message);
+}
+
+function coverOf(id) {
+  var file = id === "she-chocolate"
+    ? path.join(root, "constants", "generated-store.js")
+    : path.join(root, "stores", id, "generated-store.js");
+  if (!fs.existsSync(file)) return "";
+  var sandbox = { window: { SHE_LABELS: {} } };
+  vm.createContext(sandbox);
+  try {
+    vm.runInContext(fs.readFileSync(file, "utf8"), sandbox);
+  } catch (error) {
+    return "";
+  }
+  var image = sandbox.window.SHE_LABELS.store && sandbox.window.SHE_LABELS.store.image;
+  image = String(image || "");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/.test(image)) return "";
+  if (!fs.existsSync(path.join(root, limits.LIMITS.image.folder, image))) return "";
+  return image;
 }
 
 function tooLong(row, label, value, max) {
@@ -97,6 +117,61 @@ async function ensureCoordColumns(workbook, sheet) {
   return true;
 }
 
+async function ensureImageColumn(workbook, sheet) {
+  var headerColumn = {};
+  sheet.getRow(1).eachCell(function (cell, columnNumber) {
+    headerColumn[cellString(cell.value)] = columnNumber;
+  });
+  if (headerColumn["Ảnh"]) return false;
+  var after = headerColumn["Mô tả"] || 4;
+  sheet.spliceColumns(after + 1, 0, []);
+  var source = sheet.getRow(1).getCell(1);
+  var cell = sheet.getRow(1).getCell(after + 1);
+  cell.value = "Ảnh";
+  cell.font = source.font;
+  cell.fill = source.fill;
+  cell.alignment = source.alignment;
+  sheet.getColumn(after + 1).width = 28;
+  var note = sheet.getRow(2);
+  if (cellString(note.getCell(1).value) === "GHI_CHU") {
+    var rule = limits.MART_COLUMNS.filter(function (column) { return column[0] === "anh"; })[0];
+    note.getCell(after + 1).value = rule[2];
+    note.getCell(after + 1).alignment = { vertical: "top", wrapText: true };
+  }
+  var idColumn = headerColumn["Mã"];
+  if (idColumn) {
+    sheet.eachRow(function (row, rowNumber) {
+      if (rowNumber < 3) return;
+      var id = cellString(row.getCell(idColumn).value);
+      if (!id || id === "GHI_CHU") return;
+      var image = coverOf(id);
+      if (image) row.getCell(after + 1).value = image;
+    });
+  }
+  var guide = workbook.getWorksheet("Hướng dẫn");
+  if (guide) {
+    var has = false;
+    guide.eachRow(function (row) {
+      if (cellString(row.getCell(1).value) === "Ảnh cửa hàng") has = true;
+    });
+    if (!has) {
+      var row = guide.addRow(["Ảnh cửa hàng", "Cột Ảnh trên sheet Danh sách là tên file trong thư mục images, ví dụ vigift.jpg. Ảnh hiện trên thẻ cửa hàng ở trang danh mục và trên trang cửa hàng. Để trống nếu chưa có. Không ghi đường dẫn."]);
+      row.alignment = { vertical: "top", wrapText: true };
+    }
+  }
+  try {
+    await workbook.xlsx.writeFile(xlsxPath);
+    console.log("Đã thêm cột Ảnh vào data/marts.xlsx.");
+  } catch (error) {
+    if (error && error.code === "EBUSY") {
+      console.log("data/marts.xlsx đang mở. Đóng Excel rồi chạy lại npm run marts để thêm cột Ảnh.");
+    } else {
+      throw error;
+    }
+  }
+  return true;
+}
+
 async function main() {
   if (!fs.existsSync(xlsxPath)) {
     throw new Error("Chưa có data/marts.xlsx. Chạy npm run marts-template trước.");
@@ -109,6 +184,7 @@ async function main() {
     process.exit(1);
   }
   await ensureCoordColumns(workbook, sheet);
+  await ensureImageColumn(workbook, sheet);
 
   var places = [];
   var seen = {};
@@ -138,6 +214,18 @@ async function main() {
     tooLong(rowNumber, "Tên", record.ten, rule.name);
     tooLong(rowNumber, "Khu vực", record.khu_vuc, rule.area);
     tooLong(rowNumber, "Mô tả", record.mo_ta, rule.summary);
+    var image = "";
+    if (record.anh) {
+      tooLong(rowNumber, "Ảnh", record.anh, rule.image);
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/.test(record.anh)) {
+        fail(rowNumber, "Ảnh chỉ nhận tên file chữ thường, số, gạch ngang, đuôi jpg, jpeg, png hoặc webp.");
+      } else if (!fs.existsSync(path.join(root, limits.LIMITS.image.folder, record.anh))) {
+        fail(rowNumber, "Không thấy file images/" + record.anh + ".");
+      } else {
+        image = record.anh;
+      }
+    }
+    if (!record.anh) image = coverOf(id);
 
     var tags = record.danh_muc.split(",").map(function (tag) { return tag.trim(); }).filter(Boolean);
     if (!tags.length) fail(rowNumber, "Thiếu danh mục.");
@@ -187,6 +275,7 @@ async function main() {
       place.storeData = storeData;
       place.catalog = catalog;
     }
+    if (image) place.image = image;
     if (record.maps) place.mapsUrl = record.maps;
     if (lat != null && lng != null) {
       place.lat = lat;
@@ -210,7 +299,7 @@ async function main() {
       "window.VISIT_PLACES = " + JSON.stringify(places, null, 2) + ";\n"
   );
   console.log("Đã dựng " + places.length + " cửa hàng.");
-  require("./write-store-pages.js");
+  require("./write-store-pages.js").writeAll();
 }
 
 main().catch(function (error) {

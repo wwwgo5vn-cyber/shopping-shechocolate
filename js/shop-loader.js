@@ -25,7 +25,7 @@
   function shell(title, body) {
     document.title = title;
     document.getElementById("app").innerHTML =
-      '<div class="visit"><header class="visit-bar"><a href="index.html">' + esc(L.brand) + "</a></header>" +
+      '<div class="visit"><header class="visit-bar"><a class="visit-brand" href="index.html"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a></header>" +
       '<main class="visit-body"><h1 class="visit-title">' + esc(title) + "</h1>" + body + "</main></div>";
   }
 

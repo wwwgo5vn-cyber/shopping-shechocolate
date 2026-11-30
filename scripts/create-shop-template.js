@@ -61,25 +61,9 @@ function storeSeed() {
     mark: mark,
     kind: "Cửa hàng",
     area: shopArea,
-    delivery: "Đặt trên trang này, nhân viên gọi xác nhận.",
-    fee: "Phí giao báo khi xác nhận đơn.",
-    hours: "Liên hệ cửa hàng để xác nhận.",
-    promoShipTitle: "Giao tận nơi",
-    promoShipBody: "Nhân viên gọi xác nhận",
-    promoPackTitle: "Đến cửa hàng",
-    promoPackBody: "Mở đường trong trang món",
-    link_shopee: "",
-    url_nhan_don: "",
-    detailStockTitle: "Đang bán tại cửa hàng",
-    detailStockPlace: shopArea,
-    detailShipTitle: "Giao tận nơi",
-    detailShipBody: "Nhân viên gọi xác nhận rồi giao.",
-    detailShipPrice: "Theo địa chỉ",
-    detailShipNote: "Phí giao báo khi xác nhận đơn.",
-    detailPickupTitle: "Đến cửa hàng",
-    detailPickupBody: address,
-    detailServiceTitle: "Liên hệ cửa hàng",
-    detailServiceBody: "Đang cập nhật",
+    anh: "",
+    gioi_thieu: "",
+    address: address,
     maps: maps,
     vi_do: "",
     kinh_do: ""
@@ -118,7 +102,8 @@ async function addMartRow() {
     "Mã": shopId,
     "Tên": shopName,
     "Khu vực": shopArea,
-    "Mô tả": "Đến cửa hàng hoặc đặt giao tận nơi.",
+    "Mô tả": "Trang giới thiệu mặt hàng và link Google Maps.",
+    "Ảnh": "",
     "Danh mục": "food",
     "Có gian hàng": "có",
     "Google Maps": storeSeed().maps,
@@ -159,12 +144,15 @@ async function main() {
   guide.columns = [{ width: 28 }, { width: 110 }];
   [
     ["Mục", "Cách làm"],
-    ["File này dùng để", "Dựng gian hàng " + shopName + ". Khách thấy một địa chỉ và nút dẫn đường, không thấy danh sách nhiều cửa hàng như SHE Chocolate."],
+    ["File này dùng để", "Dựng trang giới thiệu " + shopName + ". Trang hiện tên, địa chỉ, mặt hàng và link Google Maps. Không có giỏ hàng."],
     ["Sau khi sửa", "Trong thư mục source, chạy: npm run shop -- " + shopId],
     ["Trang", "Mở /" + shopId + "/ sau khi đã có dòng này trong data/marts.xlsx và đã chạy npm run marts."],
-    ["Địa chỉ", "Sửa mã detailPickupBody ở sheet Cửa hàng. Đây là dòng địa chỉ trên trang đặt hàng."],
-    ["Dẫn đường", "Dán link https vào mã maps. Vĩ độ và kinh độ giúp nút dẫn đường xuất phát từ vị trí khách. Chuột phải vào ghim Google Maps rồi chép hai số."],
-    ["Sản phẩm mẫu", "Dòng san-pham-mau chỉ để thử. Xóa và thêm món thật. Ảnh để trong thư mục images, cột Ảnh chỉ ghi tên file."],
+    ["Ảnh đại diện", "Sửa mã anh ở sheet Cửa hàng. Chỉ ghi tên file trong thư mục images, ví dụ vigift.jpg. Để trống nếu chưa có ảnh cửa hàng. Cùng tên file này cũng điền vào cột Ảnh của data/marts.xlsx."],
+    ["Giới thiệu", "Sửa mã gioi_thieu ở sheet Cửa hàng. Đây là đoạn giới thiệu cửa hàng. Xuống dòng trong ô để tách đoạn. Để trống nếu chưa viết."],
+    ["Địa chỉ", "Sửa mã address ở sheet Cửa hàng. Đây là địa chỉ hiện trên trang."],
+    ["Google Maps", "Dán link https vào mã maps. Link mở đúng cửa hàng, không gắn vị trí của khách."],
+    ["Tọa độ", "Vĩ độ và kinh độ là ghim của cửa hàng. Chuột phải vào ghim Google Maps rồi chép hai số. Để trống nếu chưa có."],
+    ["Sản phẩm", "Mỗi dòng là một món trên trang giới thiệu. Ảnh để trong thư mục images, cột Ảnh chỉ ghi tên file."],
     ["Dòng GHI_CHU", "Dòng có mã GHI_CHU chỉ là ghi chú. Generator bỏ qua. Không xóa dòng này."]
   ].forEach(function (pair, index) {
     var row = guide.addRow(pair);
@@ -179,10 +167,12 @@ async function main() {
   store.columns = [{ width: 28 }, { width: 78 }, { width: 56 }];
   headerRow(store, ["Mã", "Nội dung", "Giới hạn"]);
   noteRow(store, ["GHI_CHU", "Dòng này không phải dữ liệu.", "Generator bỏ qua mã GHI_CHU."]);
-  limits.STORE_FIELDS.concat(limits.PLACE_FIELDS).forEach(function (field) {
+  limits.INTRO_STORE_FIELDS.forEach(function (field) {
     var max = Object.prototype.hasOwnProperty.call(limits.LIMITS.store, field[0]) ? limits.LIMITS.store[field[0]] : 300;
     var note = "Tối đa " + max + " ký tự. " + field[1] + ".";
-    if (field[0] === "link_shopee" || field[0] === "url_nhan_don") note = "Để trống được. Nếu điền thì phải là URL https.";
+    if (field[0] === "anh") note = "Tên file ảnh cửa hàng trong thư mục images. Ví dụ vigift.jpg. Để trống nếu chưa có. Không ghi đường dẫn.";
+    if (field[0] === "gioi_thieu") note = "Đoạn giới thiệu trên trang. Xuống dòng trong ô để tách đoạn. Để trống nếu chưa viết. Tối đa " + limits.LIMITS.store.gioi_thieu + " ký tự.";
+    if (field[0] === "address") note = "Bắt buộc. Địa chỉ khách đọc trên trang. Tối đa " + limits.LIMITS.store.address + " ký tự.";
     if (field[0] === "maps") note = "Link https dẫn tới đúng cửa hàng. Để trống nếu chưa có. Tối đa " + limits.LIMITS.store.maps + " ký tự.";
     if (field[0] === "vi_do" || field[0] === "kinh_do") note = "Số thập phân, đi cùng nhau. Để trống nếu link Google Maps đã có tọa độ.";
     store.addRow([field[0], content[field[0]], note]);
@@ -192,44 +182,24 @@ async function main() {
   var categories = workbook.addWorksheet("Danh mục");
   categories.columns = [{ width: 18 }, { width: 28 }, { width: 14 }, { width: 56 }];
   headerRow(categories, ["Mã", "Tên hiển thị", "Thứ tự", "Giới hạn"]);
-  noteRow(categories, ["GHI_CHU", "Tên hiển thị trên tab.", "Số nguyên, nhỏ hiện trước.", "Mã: chữ thường, số, gạch ngang."]);
-  categories.addRow(["hang", "Hàng bán", 1, "Đổi tên này theo cửa hàng."]);
+  noteRow(categories, ["GHI_CHU", "Tên nhóm mặt hàng trên trang giới thiệu.", "Số nguyên, nhỏ hiện trước.", "Mã: chữ thường, số, gạch ngang."]);
+  categories.addRow(["hang", "Hàng bán", 1, "Đổi mã và tên này theo cửa hàng."]);
   categories.views = [{ state: "frozen", ySplit: 2 }];
 
   var products = workbook.addWorksheet("Sản phẩm");
-  products.columns = limits.PRODUCT_COLUMNS.map(function (column) {
-    return { width: column[0] === "thanh_phan" || column[0] === "quy_cach" ? 46 : 28 };
-  });
-  headerRow(products, limits.PRODUCT_COLUMNS.map(function (column) { return column[1]; }));
-  noteRow(products, ["GHI_CHU"].concat(limits.PRODUCT_COLUMNS.slice(1).map(function (column) { return column[2]; })));
+  products.columns = limits.INTRO_PRODUCT_COLUMNS.map(function () { return { width: 36 }; });
+  headerRow(products, limits.INTRO_PRODUCT_COLUMNS.map(function (column) { return column[1]; }));
+  noteRow(products, ["GHI_CHU"].concat(limits.INTRO_PRODUCT_COLUMNS.slice(1).map(function (column) { return column[2]; })));
   var sample = {
     ma: "san-pham-mau",
     ten: "Sản phẩm mẫu",
-    mo_ta_ngan: "Dòng này để thử gian hàng. Xóa khi nạp món thật.",
-    mo_ta_vi: "Thay bằng mô tả món thật trước khi đưa khách xem.",
+    mo_ta_ngan: "Dòng này để thử trang giới thiệu. Xóa khi nạp món thật.",
     gia: "",
-    goi: "không",
     danh_muc: "hang",
-    anh: "",
-    shopee: "",
-    thanh_phan: "Thành phần in trên bao bì.",
-    quy_cach: "Quy cách in trên bao bì.",
-    kieu_hinh: "box",
-    mau: "gift",
-    ban_tai: ""
+    anh: ""
   };
-  products.addRow(limits.PRODUCT_COLUMNS.map(function (column) { return sample[column[0]]; }));
+  products.addRow(limits.INTRO_PRODUCT_COLUMNS.map(function (column) { return sample[column[0]]; }));
   products.views = [{ state: "frozen", ySplit: 2 }];
-  products.dataValidations.add("F3:F400", { type: "list", allowBlank: false, formulae: ['"có,không"'] });
-  products.dataValidations.add("L3:L400", { type: "list", allowBlank: false, formulae: ['"jar,box,pouch"'] });
-  products.dataValidations.add("M3:M400", { type: "list", allowBlank: false, formulae: ['"' + limits.LIMITS.tones.join(",") + '"'] });
-
-  var faq = workbook.addWorksheet("Câu hỏi");
-  faq.columns = [{ width: 52 }, { width: 88 }, { width: 42 }];
-  headerRow(faq, ["Câu hỏi", "Trả lời", "Giới hạn"]);
-  noteRow(faq, ["GHI_CHU", "Câu trả lời hiện trong mục Câu hỏi thường gặp.", "Tối đa " + limits.LIMITS.faq.max + " câu."]);
-  faq.addRow(["Cửa hàng ở đâu?", "Địa chỉ và nút dẫn đường nằm trong trang từng món.", "Sửa câu này theo cửa hàng."]);
-  faq.views = [{ state: "frozen", ySplit: 2 }];
 
   await workbook.xlsx.writeFile(xlsxPath);
   console.log("Đã ghi data/shops/" + shopId + ".xlsx");

@@ -40,6 +40,23 @@ button {
   text-decoration: none;
 }
 
+.visit-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+.visit-flag {
+  display: block;
+  width: 30px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: var(--space-2);
+  box-shadow: 0 0 0 1px var(--color-inverse);
+}
+
 .visit-body {
   padding: var(--space-24) var(--space-16) var(--space-32);
 }
@@ -155,9 +172,29 @@ button {
 }
 
 .place {
-  padding: var(--space-16);
+  overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.place-photo {
+  margin: 0;
+  aspect-ratio: 5 / 2;
+  max-height: 168px;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+
+.place-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-copy {
+  padding: var(--space-16);
 }
 
 .place h2 {
@@ -237,8 +274,68 @@ button {
   color: var(--color-ink-secondary);
 }
 
+.home {
+  max-width: 760px;
+}
+
+.home-photo {
+  margin: 0 0 var(--space-24);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+}
+
+.home-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-title {
+  font-size: 40px;
+}
+
+.home-text {
+  margin: var(--space-16) 0 0;
+  color: var(--color-ink);
+  line-height: 1.65;
+}
+
+.home-close {
+  margin: var(--space-20) 0 0;
+  color: var(--color-brand-ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
 @media (min-width: 720px) {
   .choice-list {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .place {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+
+  .place-photo {
+    grid-column: 2;
+    grid-row: 1;
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+    min-height: 168px;
+  }
+
+  .place-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .home-title {
+    font-size: 48px;
   }
 }

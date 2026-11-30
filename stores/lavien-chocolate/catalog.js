@@ -11,9 +11,9 @@ window.SHE_CATALOG = {
         "qua"
       ],
       "price": 79000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "coffee",
+      "tone": "gift",
       "image": "",
       "stores": []
     },
@@ -23,7 +23,7 @@ window.SHE_CATALOG = {
         "qua"
       ],
       "price": 149000,
-      "packs": true,
+      "packs": false,
       "art": "box",
       "tone": "gift",
       "image": "",

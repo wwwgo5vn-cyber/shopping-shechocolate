@@ -30,13 +30,6 @@
     return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(meters / 1000) + " " + L.kmUnit;
   }
 
-  function directionsHref(place) {
-    if (userPos && place.lat != null && place.lng != null) {
-      return "https://www.google.com/maps/dir/?api=1&origin=" + userPos.lat + "," + userPos.lng + "&destination=" + place.lat + "," + place.lng;
-    }
-    return place.mapsUrl || "";
-  }
-
   function places() {
     var list = (window.VISIT_PLACES || []).filter(function (place) {
       return tag === "all" || place.tags.indexOf(tag) !== -1;
@@ -51,6 +44,7 @@
         tags: place.tags,
         shop: place.shop,
         mapsUrl: place.mapsUrl || "",
+        image: place.image || "",
         lat: place.lat,
         lng: place.lng,
         meters: meters
@@ -77,12 +71,12 @@
           var tags = place.tags.map(function (id) {
             return '<span class="place-tag">' + esc(L.tags[id] || id) + "</span>";
           }).join("");
+          var shopLabel = place.id === "she-chocolate" ? L.enterShop : L.viewIntro;
           var shop = place.shop
-            ? '<a class="action-shop" href="/' + encodeURIComponent(place.id) + '/?from=marts">' + esc(L.enterShop) + "</a>"
+            ? '<a class="action-shop" href="/' + encodeURIComponent(place.id) + '/?from=marts">' + esc(shopLabel) + "</a>"
             : "";
-          var href = directionsHref(place);
-          var maps = href
-            ? '<a class="action-map" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(L.directions) + "</a>"
+          var maps = place.mapsUrl
+            ? '<a class="action-map" href="' + esc(place.mapsUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.directions) + "</a>"
             : "";
           var badge = "";
           var distance = "";
@@ -91,13 +85,17 @@
             badge = '<span class="place-rank">' + rank + "</span>";
             distance = '<p class="place-distance">' + esc(L.distancePrefix) + " " + esc(formatDistance(place.meters)) + "</p>";
           }
+          var photo = place.image
+            ? '<img src="/images/' + esc(place.image) + '" alt="' + esc(place.name) + '">'
+            : "";
           return (
-            '<article class="place"><h2>' + badge + esc(place.name) + "</h2>" +
+            '<article class="place"><figure class="place-photo">' + photo + "</figure>" +
+            '<div class="place-copy"><h2>' + badge + esc(place.name) + "</h2>" +
             '<p>' + esc(place.area) + "</p>" +
             distance +
             '<p>' + esc(place.summary) + "</p>" +
             '<div class="place-tags">' + tags + "</div>" +
-            '<div class="place-actions">' + shop + maps + "</div></article>"
+            '<div class="place-actions">' + shop + maps + "</div></div></article>"
           );
         }).join("")
       : '<p class="empty-tag">' + esc(L.emptyTag) + "</p>";
@@ -109,7 +107,7 @@
     if (missingCoords) notes += '<p class="rank-note">' + esc(L.locationNoCoords) + "</p>";
     app.innerHTML =
       '<div class="visit">' +
-      '<header class="visit-bar"><a href="index.html">' + esc(L.brand) + "</a></header>" +
+      '<header class="visit-bar"><a class="visit-brand" href="index.html"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a></header>" +
       '<main class="visit-body"><h1 class="visit-title">' + esc(L.martsTitle) + "</h1>" +
       '<p class="visit-lead">' + esc(L.martsLead) + "</p>" +
       '<div class="tag-row">' + chips + "</div>" +

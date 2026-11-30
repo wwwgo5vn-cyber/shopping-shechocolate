@@ -15,9 +15,9 @@ window.SHE_CATALOG = {
         "ca-phe-socola"
       ],
       "price": 243000,
-      "packs": true,
-      "art": "jar",
-      "tone": "cashew",
+      "packs": false,
+      "art": "box",
+      "tone": "gift",
       "image": "images/ca-phe-hoa-tan-eggyolk.jpg",
       "stores": []
     },
@@ -27,9 +27,9 @@ window.SHE_CATALOG = {
         "ca-phe-socola"
       ],
       "price": 38000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/hop-ca-phe-1-vien-nonla.jpg",
       "stores": []
     },
@@ -39,9 +39,9 @@ window.SHE_CATALOG = {
         "ca-phe-socola"
       ],
       "price": 324000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/ca-phe-tourane-roastery.jpg",
       "stores": []
     },
@@ -51,9 +51,9 @@ window.SHE_CATALOG = {
         "ca-phe-socola"
       ],
       "price": 226000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/keo-xoai-nhung-socola-ohla-2.jpg",
       "stores": []
     },
@@ -63,9 +63,9 @@ window.SHE_CATALOG = {
         "ca-phe-socola"
       ],
       "price": 349000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/socola-canh-nau-cam-nhung-hop-100g.jpg",
       "stores": []
     },
@@ -75,9 +75,9 @@ window.SHE_CATALOG = {
         "qua-tang-dac-san"
       ],
       "price": 805000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/qua-tang-dac-san-da-nang-8.jpg",
       "stores": []
     },
@@ -87,9 +87,9 @@ window.SHE_CATALOG = {
         "qua-tang-dac-san"
       ],
       "price": 2430000,
-      "packs": true,
+      "packs": false,
       "art": "box",
-      "tone": "luxury",
+      "tone": "gift",
       "image": "images/set-qua-tang-luu-niem-thu-gian-da-nang-5.jpg",
       "stores": []
     }
