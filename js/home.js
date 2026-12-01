@@ -52,7 +52,7 @@
     '<p class="home-close">' + esc(L.homeClose) + "</p>" +
     '<div class="choice-list">' +
     '<a class="choice choice-shop" href="' + shopHref + '"><span class="choice-copy"><strong>' + esc(L.chocolateTitle) + "</strong><span>" + esc(L.chocolateBody) + "</span></span>" + choiceArrow() + "</a>" +
-    '<a class="choice" href="marts.html"><span class="choice-copy"><strong>' + esc(L.giftsTitle) + "</strong><span>" + esc(L.giftsBody) + "</span></span>" + choiceArrow() + "</a>" +
+    '<a class="choice choice-gifts" href="marts.html"><span class="choice-copy"><strong>' + esc(L.giftsTitle) + "</strong></span>" + choiceArrow() + "</a>" +
     "</div></main>" + visitFooter() + "</div>";
 
   var photo = app.querySelector(".home-photo img");

@@ -10,7 +10,6 @@ window.SHE_CATALOG = {
       "categories": [
         "qua"
       ],
-      "price": 89000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -22,7 +21,6 @@ window.SHE_CATALOG = {
       "categories": [
         "qua"
       ],
-      "price": 159000,
       "packs": false,
       "art": "box",
       "tone": "gift",

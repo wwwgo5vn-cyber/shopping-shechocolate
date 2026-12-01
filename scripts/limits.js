@@ -67,7 +67,15 @@ var LIMITS = {
   },
   arts: ["jar", "box", "pouch"],
   tones: ["lotus", "gift", "coconut", "banana", "matcha", "cashew", "macca", "coffee", "fruit", "moon", "luxury"],
-  martTags: ["food", "drink", "spice", "beauty", "fashion", "handicraft", "health", "experience"],
+  martTags: [
+    "coffee-tea",
+    "nuts",
+    "snacks",
+    "chocolate",
+    "bakery",
+    "da-nang-specialties",
+    "spices"
+  ],
   mart: {
     id: 32,
     name: 60,
@@ -129,7 +137,6 @@ var INTRO_PRODUCT_COLUMNS = [
   ["ma", "Mã", "Tối đa 32 ký tự. Chữ thường, số, dấu gạch ngang. Ví dụ ca-phe-hoa-tan. Không sửa mã khi món đã được đưa lên trang."],
   ["ten", "Tên", "Tối đa 80 ký tự. Hiện là tên món trên trang giới thiệu."],
   ["mo_ta_ngan", "Mô tả ngắn", "Tối đa 90 ký tự. Một câu dưới tên món."],
-  ["gia", "Giá", "Số nguyên, không chấm nghìn. Ví dụ 243000. Để trống thì trang không hiện giá."],
   ["danh_muc", "Danh mục", "Mã ở sheet Danh mục. Một món một mã."],
   ["anh", "Ảnh", "Tên file trong thư mục images. Ví dụ ca-phe-hoa-tan.jpg. Ảnh vuông. Để trống nếu chưa có ảnh."]
 ];
@@ -166,7 +173,7 @@ var MART_COLUMNS = [
   ["khu_vuc", "Khu vực", "Tối đa 60 ký tự. Ví dụ Hải Châu, Đà Nẵng."],
   ["mo_ta", "Mô tả", "Tối đa 140 ký tự. Một câu dưới tên cửa hàng."],
   ["anh", "Ảnh", "Tên file ảnh cửa hàng trong thư mục images. Ví dụ vigift.jpg. Ảnh hiện trên thẻ cửa hàng. Để trống nếu chưa có. Không ghi đường dẫn."],
-  ["danh_muc", "Danh mục", "Một hoặc nhiều tag, cách nhau bởi dấu phẩy. Chỉ dùng: food, drink, spice, beauty, fashion, handicraft, health, experience. Tối đa 4 tag."],
+  ["danh_muc", "Danh mục", "Một hoặc nhiều tag, cách nhau bởi dấu phẩy. Chỉ dùng: coffee-tea, nuts, snacks, chocolate, bakery, da-nang-specialties, spices. Tối đa 4 tag."],
   ["gian_hang", "Có gian hàng", "Chỉ điền có hoặc không. có = hiện nút Vào gian hàng."],
   ["maps", "Google Maps", "Link https dẫn đường. Để trống nếu chưa có. Tối đa 300 ký tự. Nếu link có tọa độ @vĩ,kinh thì trang tự lấy."],
   ["vi_do", "Vĩ độ", "Số thập phân, ví dụ 16.0544. Chuột phải vào ghim Google Maps rồi chép tọa độ. Để trống nếu chưa có."],

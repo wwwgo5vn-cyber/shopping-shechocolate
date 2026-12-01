@@ -15,7 +15,7 @@ var stores = [
     kind: "Cửa hàng sô-cô-la",
     area: "An Hải, Đà Nẵng",
     summary: "Sô-cô-la tại 106 Hồ Nghinh, An Hải.",
-    tags: "food",
+    tags: "chocolate",
     address: "106 Hồ Nghinh, phường An Hải, Đà Nẵng",
     query: "106 Hồ Nghinh, An Hải, Đà Nẵng",
     products: [
@@ -30,7 +30,7 @@ var stores = [
     kind: "Cửa hàng",
     area: "Sơn Trà, Đà Nẵng",
     summary: "Cửa hàng tại 80 Dương Tự Minh, Sơn Trà.",
-    tags: "food",
+    tags: "snacks,nuts,da-nang-specialties",
     address: "80 Dương Tự Minh, Sơn Trà, Đà Nẵng",
     query: "80 Dương Tự Minh, Sơn Trà, Đà Nẵng",
     products: [
@@ -45,7 +45,7 @@ var stores = [
     kind: "Cửa hàng sân bay",
     area: "Hòa Cường, Đà Nẵng",
     summary: "Điểm bán tại sân bay quốc tế Đà Nẵng.",
-    tags: "experience",
+    tags: "da-nang-specialties,coffee-tea,snacks",
     address: "Tầng 2 khu cách ly, sân bay quốc tế Đà Nẵng, Hòa Cường",
     query: "Sân bay quốc tế Đà Nẵng",
     products: [
@@ -60,7 +60,7 @@ var stores = [
     kind: "Minimart",
     area: "Hội An, Đà Nẵng",
     summary: "Cửa hàng tại 37 Nguyễn Phúc Chu, Hội An.",
-    tags: "food",
+    tags: "snacks,nuts,coffee-tea",
     address: "37 Nguyễn Phúc Chu, phường Hội An, Đà Nẵng",
     query: "37 Nguyễn Phúc Chu, Hội An, Đà Nẵng",
     products: [
@@ -75,7 +75,7 @@ var stores = [
     kind: "Cửa hàng sân bay",
     area: "Hòa Cường, Đà Nẵng",
     summary: "Điểm bán tại ga quốc nội, sân bay Đà Nẵng.",
-    tags: "food",
+    tags: "snacks,bakery,da-nang-specialties",
     address: "Ga quốc nội, sân bay quốc tế Đà Nẵng",
     query: "Ga quốc nội sân bay quốc tế Đà Nẵng",
     products: [
@@ -90,7 +90,7 @@ var stores = [
     kind: "Quà đặc sản",
     area: "An Hải, Đà Nẵng",
     summary: "Đặc sản quà Đà Nẵng, 72 Võ Văn Kiệt, An Hải.",
-    tags: "food,handicraft",
+    tags: "da-nang-specialties,coffee-tea,chocolate",
     address: "72 Võ Văn Kiệt, phường An Hải, Đà Nẵng",
     query: "72 Võ Văn Kiệt, An Hải, Đà Nẵng",
     products: [

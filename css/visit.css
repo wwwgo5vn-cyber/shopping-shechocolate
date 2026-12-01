@@ -168,51 +168,52 @@ button {
 }
 
 .choice-list {
-  display: grid;
-  gap: var(--space-12);
+  display: flex;
+  flex-direction: column;
   margin-top: var(--space-24);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
 }
 
 .choice {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
-  padding: var(--space-16);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease;
+  min-width: 0;
 }
 
 @media (hover: hover) {
-  .choice:hover {
-    transform: translateY(calc(var(--space-2) * -1));
-    border-color: var(--color-brand);
-    background: var(--color-brand-soft);
-  }
-
   .choice:hover .choice-go {
     transform: translateX(var(--space-4));
   }
 
   .choice-shop:hover {
     background: var(--color-brand-pressed);
-    border-color: var(--color-brand-pressed);
+  }
+
+  .choice-gifts:hover {
+    background: var(--color-cream);
   }
 }
 
 .choice:focus-visible {
-  border-color: var(--color-brand);
-  background: var(--color-brand-soft);
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+  z-index: 1;
 }
 
 .choice:active {
-  transform: translateY(0);
+  opacity: 0.96;
 }
 
 .choice-copy {
@@ -223,6 +224,7 @@ button {
 .choice strong {
   display: block;
   font-size: 18px;
+  line-height: 1.25;
 }
 
 .choice-copy span {
@@ -230,6 +232,7 @@ button {
   margin-top: var(--space-8);
   color: var(--color-ink-secondary);
   line-height: 1.45;
+  font-size: 14px;
 }
 
 .choice-go {
@@ -256,13 +259,12 @@ button {
 
 .choice-shop {
   background: var(--color-brand);
-  border-color: var(--color-brand);
   color: var(--color-inverse);
+  padding: var(--space-32) var(--space-16);
+  min-height: 8.5rem;
 }
 
 .choice-shop:focus-visible {
-  background: var(--color-brand-pressed);
-  border-color: var(--color-brand-pressed);
   outline-color: var(--color-gold);
 }
 
@@ -273,6 +275,36 @@ button {
 .choice-shop .choice-go {
   background: var(--color-inverse);
   color: var(--color-brand);
+}
+
+.choice-shop strong {
+  font-size: 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.choice-gifts {
+  background: var(--color-brand-soft);
+  padding: var(--space-16);
+  border-top: 1px solid var(--color-line);
+}
+
+.choice-gifts strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-brand-ink);
+}
+
+.choice-gifts .choice-go {
+  width: 36px;
+  height: 36px;
+  background: var(--color-brand);
+  color: var(--color-inverse);
+}
+
+.choice-gifts .choice-go svg {
+  width: 18px;
+  height: 18px;
 }
 
 .tag-row {
@@ -639,13 +671,32 @@ button {
   }
 
   .choice-list {
-    grid-template-columns: 1fr 1fr;
+    border-radius: var(--radius-lg);
   }
 
   .choice {
-    padding: var(--space-20);
+    padding: var(--space-20) var(--space-24);
     gap: var(--space-16);
-    border-radius: var(--radius-lg);
+  }
+
+  .choice-shop {
+    padding: var(--space-32) var(--space-24);
+  }
+
+  .choice-shop strong {
+    font-size: 26px;
+  }
+
+  .choice-shop .choice-copy span {
+    font-size: 15px;
+  }
+
+  .choice-gifts {
+    padding: var(--space-16) var(--space-24);
+  }
+
+  .choice-gifts strong {
+    font-size: 17px;
   }
 
   .choice strong {

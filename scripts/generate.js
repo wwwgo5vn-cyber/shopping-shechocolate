@@ -419,18 +419,22 @@ async function main() {
     if (!record.mo_ta_ngan) fail("Sản phẩm", rowNumber, "Thiếu mô tả ngắn.");
     if (!shopId && !record.mo_ta_vi) fail("Sản phẩm", rowNumber, "Thiếu mô tả vị.");
 
-    if (record.gia === "") record.price = null;
-    else if (!/^\d+$/.test(record.gia) || Number(record.gia) > 99999999) {
-      fail("Sản phẩm", rowNumber, "Giá phải là số nguyên, không chấm nghìn, hoặc để trống.");
-      record.price = null;
-    } else record.price = Number(record.gia);
-
     if (shopId) {
+      record.price = null;
       record.packs = false;
       record.mo_ta_vi = record.mo_ta_ngan;
       record.kieu_hinh = "box";
       record.mau = "gift";
+    } else if (record.gia === "") {
+      record.price = null;
+    } else if (!/^\d+$/.test(record.gia) || Number(record.gia) > 99999999) {
+      fail("Sản phẩm", rowNumber, "Giá phải là số nguyên, không chấm nghìn, hoặc để trống.");
+      record.price = null;
     } else {
+      record.price = Number(record.gia);
+    }
+
+    if (!shopId) {
       var packText = record.goi.toLowerCase();
       if (packText === "có" || packText === "co") record.packs = true;
       else if (packText === "không" || packText === "khong") record.packs = false;
@@ -510,16 +514,17 @@ async function main() {
     defaultId: products[0].ma,
     categories: categories.map(function (category) { return category.id; }),
     products: products.map(function (product) {
-      return {
+      var item = {
         id: product.ma,
         categories: product.categories,
-        price: product.price,
         packs: product.packs,
         art: product.kieu_hinh,
         tone: product.mau,
         image: product.image,
         stores: product.stores
       };
+      if (!shopId) item.price = product.price;
+      return item;
     })
   };
   var content = {

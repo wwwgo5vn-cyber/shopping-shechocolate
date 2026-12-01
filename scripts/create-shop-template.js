@@ -104,7 +104,7 @@ async function addMartRow() {
     "Khu vực": shopArea,
     "Mô tả": "Trang giới thiệu mặt hàng và link Google Maps.",
     "Ảnh": "",
-    "Danh mục": "food",
+    "Danh mục": "snacks",
     "Có gian hàng": "có",
     "Google Maps": storeSeed().maps,
     "Vĩ độ": "",
@@ -152,7 +152,7 @@ async function main() {
     ["Địa chỉ", "Sửa mã address ở sheet Cửa hàng. Đây là địa chỉ hiện trên trang."],
     ["Google Maps", "Dán link https vào mã maps. Link mở đúng cửa hàng, không gắn vị trí của khách."],
     ["Tọa độ", "Vĩ độ và kinh độ là ghim của cửa hàng. Chuột phải vào ghim Google Maps rồi chép hai số. Để trống nếu chưa có."],
-    ["Sản phẩm", "Mỗi dòng là một món trên trang giới thiệu. Ảnh để trong thư mục images, cột Ảnh chỉ ghi tên file."],
+    ["Sản phẩm", "Mỗi dòng là một món trên trang giới thiệu. Chỉ hiện tên, mô tả ngắn và ảnh. Không ghi giá. Ảnh để trong thư mục images, cột Ảnh chỉ ghi tên file."],
     ["Dòng GHI_CHU", "Dòng có mã GHI_CHU chỉ là ghi chú. Generator bỏ qua. Không xóa dòng này."]
   ].forEach(function (pair, index) {
     var row = guide.addRow(pair);
@@ -194,7 +194,6 @@ async function main() {
     ma: "san-pham-mau",
     ten: "Sản phẩm mẫu",
     mo_ta_ngan: "Dòng này để thử trang giới thiệu. Xóa khi nạp món thật.",
-    gia: "",
     danh_muc: "hang",
     anh: ""
   };

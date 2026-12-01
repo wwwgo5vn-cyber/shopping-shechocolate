@@ -17,10 +17,6 @@ function esc(value) {
   });
 }
 
-function money(amount) {
-  return new Intl.NumberFormat("vi-VN").format(amount);
-}
-
 function footerHtml(L) {
   var digits = String(L.footerPhone || "").replace(/\D/g, "");
   if (digits.charAt(0) === "0") digits = "84" + digits.slice(1);
@@ -62,7 +58,7 @@ function shePage() {
     "  <body>",
     '    <div id="app"></div>',
     '    <script src="/constants/labels.js?v=8"></script>',
-    '    <script src="/constants/visit-labels.js?v=15"></script>',
+    '    <script src="/constants/visit-labels.js?v=16"></script>',
     '    <script src="/constants/places.js"></script>',
     '    <script src="/js/save-link.js?v=1"></script>',
     '    <script src="/js/shop-loader.js?v=16"></script>',
@@ -104,10 +100,7 @@ function goodsHtml(catalog, shopLabels, L) {
       var image = product.image
         ? '<img src="/' + esc(String(product.image).replace(/^\/+/, "")) + '" alt="' + esc(name) + '">'
         : "";
-      var price = typeof product.price === "number" && product.price > 0
-        ? '<p class="intro-price">' + esc(money(product.price)) + " " + esc(L.priceSuffix) + "</p>"
-        : "";
-      return '<article class="intro-good">' + image + "<h3>" + esc(name) + "</h3>" + menu + price + "</article>";
+      return '<article class="intro-good">' + image + "<h3>" + esc(name) + "</h3>" + menu + "</article>";
     }).join("");
     var heading = several && title ? "<h2>" + esc(title) + "</h2>" : "";
     return '<section class="intro-group">' + heading + '<div class="intro-grid">' + cards + "</div></section>";
@@ -156,7 +149,7 @@ function introPage(place) {
     '    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />',
     '    <link rel="stylesheet" href="/constants/tokens.css?v=7" />',
     '    <link rel="stylesheet" href="/css/visit.css?v=18" />',
-    '    <link rel="stylesheet" href="/css/intro.css?v=10" />',
+    '    <link rel="stylesheet" href="/css/intro.css?v=11" />',
     "  </head>",
     "  <body>",
     '    <article class="intro">',
@@ -181,7 +174,7 @@ function introPage(place) {
     "      </main>",
     "      " + footerHtml(L),
     "    </article>",
-    '    <script src="/constants/visit-labels.js?v=15"></script>',
+    '    <script src="/constants/visit-labels.js?v=16"></script>',
     '    <script src="/js/save-link.js?v=1"></script>',
     "  </body>",
     "</html>",

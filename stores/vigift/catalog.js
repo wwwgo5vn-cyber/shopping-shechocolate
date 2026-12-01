@@ -14,7 +14,6 @@ window.SHE_CATALOG = {
       "categories": [
         "ca-phe-socola"
       ],
-      "price": 243000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -26,7 +25,6 @@ window.SHE_CATALOG = {
       "categories": [
         "ca-phe-socola"
       ],
-      "price": 38000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -38,7 +36,6 @@ window.SHE_CATALOG = {
       "categories": [
         "ca-phe-socola"
       ],
-      "price": 324000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -50,7 +47,6 @@ window.SHE_CATALOG = {
       "categories": [
         "ca-phe-socola"
       ],
-      "price": 226000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -62,7 +58,6 @@ window.SHE_CATALOG = {
       "categories": [
         "ca-phe-socola"
       ],
-      "price": 349000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -74,7 +69,6 @@ window.SHE_CATALOG = {
       "categories": [
         "qua-tang-dac-san"
       ],
-      "price": 805000,
       "packs": false,
       "art": "box",
       "tone": "gift",
@@ -86,7 +80,6 @@ window.SHE_CATALOG = {
       "categories": [
         "qua-tang-dac-san"
       ],
-      "price": 2430000,
       "packs": false,
       "art": "box",
       "tone": "gift",
