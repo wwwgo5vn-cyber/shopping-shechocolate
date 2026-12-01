@@ -33,7 +33,9 @@
       "<p>" + esc(L.footerAddress) + "</p>" +
       '<p><a href="mailto:' + esc(L.footerEmail) + '">' + esc(L.footerEmail) + "</a></p></footer>";
     document.getElementById("app").innerHTML =
-      '<div class="visit"><header class="visit-bar"><a class="visit-brand" href="index.html"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a></header>" +
+      '<div class="visit"><header class="visit-bar"><div class="visit-brand-row"><a class="visit-brand" href="index.html"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a>" +
+      (window.VISIT_SAVE ? window.VISIT_SAVE.buttonHtml() : "") +
+      "</div></header>" +
       '<main class="visit-body"><h1 class="visit-title">' + esc(title) + "</h1>" + body + "</main>" + footer + "</div>";
   }
 
@@ -63,7 +65,7 @@
   load(place.storeData + "?v=6").then(function () {
     return load(place.catalog + "?v=6");
   }).then(function () {
-    return load("/js/app.js?v=12");
+    return load("/js/app.js?v=14");
   }).catch(function () {
     shell(place.name, '<p class="visit-lead">' + esc(L.shopSoonBody) + "</p>");
   });

@@ -22,6 +22,7 @@ window.VISIT_PLACES = [
     "shop": true,
     "storeData": "constants/generated-store.js",
     "catalog": "js/catalog.js",
+    "image": "she-choco-ate-store.jpg",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=69+KDC+Nam+Thinh+Di+An",
     "lat": 10.8691,
     "lng": 106.75
@@ -39,7 +40,8 @@ window.VISIT_PLACES = [
     "catalog": "stores/dong-market/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=80%20D%C6%B0%C6%A1ng%20T%E1%BB%B1%20Minh%2C%20S%C6%A1n%20Tr%C3%A0%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 16.0673,
-    "lng": 108.2416
+    "lng": 108.2416,
+    "image": "dong-market.jpg"
   },
   {
     "id": "lavien-chocolate",
@@ -54,7 +56,8 @@ window.VISIT_PLACES = [
     "catalog": "stores/lavien-chocolate/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=106%20H%E1%BB%93%20Nghinh%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 16.062,
-    "lng": 108.2437
+    "lng": 108.2437,
+    "image": "lavien.jpg"
   },
   {
     "id": "phuc-linh",
@@ -69,7 +72,8 @@ window.VISIT_PLACES = [
     "catalog": "stores/phuc-linh/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%A2n%20bay%20qu%E1%BB%91c%20t%E1%BA%BF%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 16.0426,
-    "lng": 108.1972
+    "lng": 108.1972,
+    "image": "phuc-linh.jpg"
   },
   {
     "id": "vini-mart",
@@ -84,7 +88,8 @@ window.VISIT_PLACES = [
     "catalog": "stores/vini-mart/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=37%20Nguy%E1%BB%85n%20Ph%C3%BAc%20Chu%2C%20H%E1%BB%99i%20An%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 15.8759,
-    "lng": 108.3264
+    "lng": 108.3264,
+    "image": "minimart.jpg"
   },
   {
     "id": "deli-mart",
@@ -99,7 +104,8 @@ window.VISIT_PLACES = [
     "catalog": "stores/deli-mart/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ga%20qu%E1%BB%91c%20n%E1%BB%99i%20s%C3%A2n%20bay%20qu%E1%BB%91c%20t%E1%BA%BF%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 16.0426,
-    "lng": 108.1972
+    "lng": 108.1972,
+    "image": "delimart.jpg"
   },
   {
     "id": "vigift",
@@ -115,6 +121,7 @@ window.VISIT_PLACES = [
     "catalog": "stores/vigift/catalog.js",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=72%20V%C3%B5%20V%C4%83n%20Ki%E1%BB%87t%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
     "lat": 16.0635,
-    "lng": 108.2436
+    "lng": 108.2436,
+    "image": "vigift.jpg"
   }
 ];

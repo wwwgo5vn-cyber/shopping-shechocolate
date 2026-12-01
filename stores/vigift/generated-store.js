@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "Vigift - Đặc Sản Quà Đà Nẵng",
   "kind": "Quà đặc sản",
   "area": "An Hải, Đà Nẵng",
-  "about": "Vigift là cửa hàng đặc sản quà Đà Nẵng tại 72 Võ Văn Kiệt, phường An Hải.\nTrên kệ có cà phê, sô-cô-la và set quà. Mỗi món ở dưới ghi tên, một câu mô tả và giá, để bạn xem trước khi ghé.\nTrang này chỉ để giới thiệu. Muốn mua, mở Google Maps và đến cửa hàng.",
-  "image": ""
+  "about": "Vigift – Đặc Sản Quà Đà Nẵng là cửa hàng chuyên cung cấp đặc sản và quà tặng địa phương, tọa lạc tại số 72 Võ Văn Kiệt, phường An Hải, thành phố Đà Nẵng, Việt Nam. Với định hướng giới thiệu những hương vị và nét đẹp văn hóa miền Trung, Vigift là điểm mua sắm dành cho du khách muốn lựa chọn các món quà ý nghĩa sau chuyến đi. Cửa hàng mang đến nhiều lựa chọn như đặc sản Đà Nẵng, bánh kẹo, thực phẩm đóng gói và các sản phẩm làm quà cho gia đình, bạn bè hoặc đồng nghiệp. Nằm trên tuyến đường Võ Văn Kiệt, thuận tiện kết nối khu vực biển Mỹ Khê và trung tâm thành phố, Vigift là địa chỉ đáng tham khảo khi khám phá ẩm thực và đặc sản Đà Nẵng.",
+  "image": "vigift.jpg"
 };
 window.SHE_LABELS.categories = {
   "ca-phe-socola": "Cà phê & Socola",

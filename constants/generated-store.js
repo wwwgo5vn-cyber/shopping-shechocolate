@@ -4,6 +4,7 @@ window.SHE_LABELS.store = {
   "mark": "SHE",
   "kind": "Local brand Sô-cô-la nguyên bản",
   "area": "Dĩ An, TP. Hồ Chí Minh",
+  "image": "she-choco-ate-store.jpg",
   "delivery": "Chỉ 19k cho đơn hàng dưới 500.000₫",
   "fee": "Miễn phí đơn từ 500.000₫",
   "hours": "Xác nhận đơn qua hotline 0903.117.271",

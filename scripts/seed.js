@@ -4,6 +4,7 @@ module.exports = {
     mark: "SHE",
     kind: "Sô-cô-la thủ công",
     area: "Dĩ An, TP. Hồ Chí Minh",
+    anh: "",
     delivery: "Giao 2–3 giờ nội thành",
     fee: "Miễn phí đơn từ 500.000₫",
     hours: "Xác nhận đơn qua hotline 0903.117.271",

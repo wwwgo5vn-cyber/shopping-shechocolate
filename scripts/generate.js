@@ -225,31 +225,38 @@ function guideHas(sheet, label) {
   return found;
 }
 
-async function ensureIntroRow(workbook) {
+async function ensureCoverRow(workbook, options) {
   var sheet = workbook.getWorksheet("Cửa hàng");
   if (!sheet) return;
   var added = [];
-  if (!storeRow(sheet, "gioi_thieu")) {
+  var wantsAbout = options && options.about;
+  var guideLabel = wantsAbout ? "Ảnh đại diện" : "Ảnh cửa hàng";
+  var fileLabel = shopId ? "data/shops/" + shopId + ".xlsx" : "data/gian-hang.xlsx";
+  var rerun = shopId ? "npm run shop -- " + shopId : "npm run generate";
+  if (wantsAbout && !storeRow(sheet, "gioi_thieu")) {
     insertStoreRow(sheet, "area", ["gioi_thieu", "", "Đoạn giới thiệu trên trang. Xuống dòng trong ô để tách đoạn. Để trống nếu chưa viết. Tối đa " + limits.LIMITS.store.gioi_thieu + " ký tự."]);
     added.push("gioi_thieu");
   }
   if (!storeRow(sheet, "anh")) {
-    insertStoreRow(sheet, "area", ["anh", "", "Tên file ảnh cửa hàng trong thư mục images. Ví dụ vigift.jpg. Để trống nếu chưa có. Không ghi đường dẫn."]);
+    insertStoreRow(sheet, "area", ["anh", "", "Tên file ảnh cửa hàng trong thư mục images. Ví dụ " + (shopId || "she") + "-cua-hang.jpg. Hiện trên thẻ cửa hàng ở trang danh mục. Để trống nếu chưa có. Không ghi đường dẫn."]);
     added.push("anh");
   }
   var guide = workbook.getWorksheet("Hướng dẫn");
-  if (guide && !guideHas(guide, "Ảnh đại diện")) {
-    var cover = guide.addRow(["Ảnh đại diện", "Sửa mã anh ở sheet Cửa hàng. Chỉ ghi tên file trong thư mục images, ví dụ vigift.jpg. Để trống nếu chưa có ảnh cửa hàng."]);
+  if (guide && !guideHas(guide, guideLabel)) {
+    var cover = guide.addRow([
+      guideLabel,
+      "Sửa mã anh ở sheet Cửa hàng. Chỉ ghi tên file trong thư mục images, ví dụ " + (shopId || "she") + "-cua-hang.jpg. Ảnh hiện trên thẻ cửa hàng ở trang danh mục. Để trống nếu chưa có."
+    ]);
     cover.alignment = { vertical: "top", wrapText: true };
     added.push("hướng dẫn ảnh");
   }
   if (!added.length) return;
   try {
     await workbook.xlsx.writeFile(xlsxPath);
-    console.log("Đã thêm mã " + added.join(", ") + " vào data/shops/" + shopId + ".xlsx.");
+    console.log("Đã thêm mã " + added.join(", ") + " vào " + fileLabel + ".");
   } catch (error) {
     if (error && error.code === "EBUSY") {
-      console.log("data/shops/" + shopId + ".xlsx đang mở. Đóng Excel rồi chạy lại npm run shop -- " + shopId + " để thêm ô ảnh đại diện.");
+      console.log(fileLabel + " đang mở. Đóng Excel rồi chạy lại " + rerun + " để thêm ô ảnh cửa hàng.");
     } else {
       throw error;
     }
@@ -265,7 +272,7 @@ async function main() {
   var workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(xlsxPath);
   if (!shopId) await ensureOutletSheet(workbook);
-  if (shopId) await ensureIntroRow(workbook);
+  await ensureCoverRow(workbook, { about: !!shopId });
 
   var storeSheet = readSheet(workbook, "Cửa hàng");
   var categorySheet = readSheet(workbook, "Danh mục");
@@ -305,15 +312,15 @@ async function main() {
   }
   var placeLat = null;
   var placeLng = null;
+  if (store.anh && !/^[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/.test(store.anh)) {
+    errors.push("Cửa hàng: ảnh cửa hàng chỉ nhận tên file chữ thường, số, gạch ngang, đuôi jpg, jpeg, png hoặc webp.");
+  } else if (store.anh && !fs.existsSync(path.join(imageDir, store.anh))) {
+    errors.push("Cửa hàng: không thấy file images/" + store.anh + ".");
+  }
   if (shopId) {
     ["name", "kind", "area", "address"].forEach(function (code) {
       if (!store[code]) errors.push("Cửa hàng: " + code + " không được để trống.");
     });
-    if (store.anh && !/^[a-z0-9]+(?:-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/.test(store.anh)) {
-      errors.push("Cửa hàng: ảnh đại diện chỉ nhận tên file chữ thường, số, gạch ngang, đuôi jpg, jpeg, png hoặc webp.");
-    } else if (store.anh && !fs.existsSync(path.join(imageDir, store.anh))) {
-      errors.push("Cửa hàng: không thấy file images/" + store.anh + ".");
-    }
     if (store.maps && !/^https:\/\/.+/i.test(store.maps)) errors.push("Cửa hàng: maps phải bắt đầu bằng https:// hoặc để trống.");
     placeLat = coord(store.vi_do, -90, 90);
     placeLng = coord(store.kinh_do, -180, 180);
@@ -527,6 +534,7 @@ async function main() {
       mark: store.mark,
       kind: store.kind,
       area: store.area,
+      image: store.anh || "",
       delivery: store.delivery,
       fee: store.fee,
       hours: store.hours,
@@ -610,6 +618,8 @@ async function main() {
   if (shopId && shopId !== "she-chocolate") {
     require("./write-store-pages.js").writeIntro(shopId);
     await syncPlaceCover(shopId, store.anh || "");
+  } else if (!shopId) {
+    await syncPlaceCover("she-chocolate", store.anh || "");
   }
 }
 
@@ -663,7 +673,7 @@ async function syncPlaceCover(id, image) {
     await workbook.xlsx.writeFile(martsPath);
   } catch (error) {
     if (error && error.code === "EBUSY") {
-      console.log("data/marts.xlsx đang mở. Đóng Excel rồi chạy lại npm run shop -- " + id + " để ghi ảnh vào cột Ảnh.");
+      console.log("data/marts.xlsx đang mở. Đóng Excel rồi chạy lại " + (id === "she-chocolate" ? "npm run generate" : "npm run shop -- " + id) + " để ghi ảnh vào cột Ảnh.");
     } else {
       throw error;
     }

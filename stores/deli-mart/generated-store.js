@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "Deli Mart",
   "kind": "Cửa hàng sân bay",
   "area": "Hòa Cường, Đà Nẵng",
-  "about": "",
-  "image": ""
+  "about": "Deli Mart là cửa hàng mua sắm phục vụ du khách với hai chi nhánh tại Sân bay Quốc tế Đà Nẵng và Phú Quốc, Việt Nam. Với vị trí thuận tiện tại những điểm đến du lịch nổi tiếng, Deli Mart mang đến trải nghiệm mua sắm nhanh chóng, phù hợp cho khách hàng muốn tìm kiếm đặc sản, thực phẩm đóng gói, bánh kẹo và những món quà lưu niệm ý nghĩa. Cửa hàng hướng đến nhu cầu mua sắm của cả du khách trong nước và quốc tế, đặc biệt là những người muốn lựa chọn quà tặng cho gia đình, bạn bè hoặc đồng nghiệp sau chuyến đi. Sự hiện diện tại Đà Nẵng và Phú Quốc giúp Deli Mart trở thành điểm mua sắm đáng tham khảo trong hành trình khám phá vẻ đẹp và văn hóa Việt Nam.",
+  "image": "delimart.jpg"
 };
 window.SHE_LABELS.categories = {
   "qua": "Quà demo"

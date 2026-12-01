@@ -85,6 +85,7 @@ var STORE_FIELDS = [
   ["mark", "Tên viết tắt trên logo"],
   ["kind", "Loại hình"],
   ["area", "Khu vực"],
+  ["anh", "Ảnh cửa hàng trên trang danh mục, tên file trong thư mục images"],
   ["delivery", "Dòng giao hàng"],
   ["fee", "Dòng phí ship"],
   ["hours", "Dòng hotline"],

@@ -55,16 +55,17 @@ function shePage() {
     '    <link rel="preconnect" href="https://fonts.googleapis.com" />',
     '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
     '    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />',
-    '    <link rel="stylesheet" href="/constants/tokens.css?v=6" />',
-    '    <link rel="stylesheet" href="/css/visit.css?v=14" />',
-    '    <link rel="stylesheet" href="/css/store.css?v=12" />',
+    '    <link rel="stylesheet" href="/constants/tokens.css?v=7" />',
+    '    <link rel="stylesheet" href="/css/visit.css?v=18" />',
+    '    <link rel="stylesheet" href="/css/store.css?v=17" />',
     "  </head>",
     "  <body>",
     '    <div id="app"></div>',
     '    <script src="/constants/labels.js?v=8"></script>',
-    '    <script src="/constants/visit-labels.js?v=14"></script>',
+    '    <script src="/constants/visit-labels.js?v=15"></script>',
     '    <script src="/constants/places.js"></script>',
-    '    <script src="/js/shop-loader.js?v=14"></script>',
+    '    <script src="/js/save-link.js?v=1"></script>',
+    '    <script src="/js/shop-loader.js?v=16"></script>',
     "  </body>",
     "</html>",
     ""
@@ -135,6 +136,7 @@ function introPage(place) {
   var photo = store.image
     ? '<img src="/images/' + esc(store.image) + '" alt="' + esc(name) + '">'
     : "";
+  var photoClass = "intro-photo" + (store.image ? "" : " is-empty");
   var map = mapsUrl
     ? '<a class="intro-map" href="' + esc(mapsUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(L.directions) + "</a>"
     : "";
@@ -152,18 +154,21 @@ function introPage(place) {
     '    <link rel="preconnect" href="https://fonts.googleapis.com" />',
     '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
     '    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />',
-    '    <link rel="stylesheet" href="/constants/tokens.css?v=6" />',
-    '    <link rel="stylesheet" href="/css/visit.css?v=14" />',
-    '    <link rel="stylesheet" href="/css/intro.css?v=6" />',
+    '    <link rel="stylesheet" href="/constants/tokens.css?v=7" />',
+    '    <link rel="stylesheet" href="/css/visit.css?v=18" />',
+    '    <link rel="stylesheet" href="/css/intro.css?v=10" />',
     "  </head>",
     "  <body>",
     '    <article class="intro">',
     '      <header class="intro-bar">',
-    '        <a class="visit-brand" href="/"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a>",
+    '        <div class="visit-brand-row">',
+    '          <a class="visit-brand" href="/"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></a>",
+    '          <button class="save-link" type="button" data-action="save-link" aria-label="' + esc(L.saveLinkHint) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.4L6 20V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>' + esc(L.saveLink) + "</span></button>",
+    "        </div>",
     '        <a href="/marts.html">' + esc(L.introBack) + "</a>",
     "      </header>",
     '      <main class="intro-body">',
-    '        <figure class="intro-photo">' + photo + "</figure>",
+    '        <figure class="' + photoClass + '">' + photo + "</figure>",
     '        <p class="intro-kicker">' + esc(kicker) + "</p>",
     "        <h1>" + esc(name) + "</h1>",
     '        <p class="intro-lead">' + esc(lead) + "</p>",
@@ -176,6 +181,8 @@ function introPage(place) {
     "      </main>",
     "      " + footerHtml(L),
     "    </article>",
+    '    <script src="/constants/visit-labels.js?v=15"></script>',
+    '    <script src="/js/save-link.js?v=1"></script>',
     "  </body>",
     "</html>",
     ""

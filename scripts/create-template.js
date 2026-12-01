@@ -73,6 +73,7 @@ async function main() {
     ["Dung lượng ảnh", "Tối đa 400 KB mỗi file."],
     ["Tên file ảnh", "Chữ thường không dấu, số và dấu gạch ngang. Không khoảng trắng, không dấu tiếng Việt. Ví dụ hat-sen-hu.jpg."],
     ["Ảnh mẫu", "Các file jpg đang có trong images là nền màu 800 × 800 để thử generator. Thay bằng ảnh sản phẩm thật, giữ đúng tên file hoặc sửa cột Ảnh."],
+    ["Ảnh cửa hàng", "Sửa mã anh ở sheet Cửa hàng. Chỉ ghi tên file trong thư mục images, ví dụ she-cua-hang.jpg. Ảnh này hiện trên thẻ SHE Chocolate ở trang danh mục cửa hàng. Để trống nếu chưa có. Không bắt buộc vuông như ảnh sản phẩm."],
     ["Link Shopee", "Một link cho cả gian hàng, điền ở sheet Cửa hàng, mã link_shopee. Mọi nút Shopee trên web mở đúng link đó."],
     ["Trang chi tiết", "Dòng còn hàng, giao nhanh, nhận tại xưởng và hotline sửa ở sheet Cửa hàng, các mã bắt đầu bằng detail. Câu hỏi thường gặp sửa ở sheet Câu hỏi: một dòng một câu, cột Câu hỏi và cột Trả lời."],
     ["Điểm bán", "Sheet Điểm bán là từng cửa hàng khách có thể đến mua. Cột Bán tại ở sheet Sản phẩm ghi mã những cửa hàng đang bán SKU đó, cách nhau bởi dấu phẩy. Ô trống = món chỉ giao tận nơi. Vĩ độ và kinh độ giúp xếp cửa hàng gần khách lên trước."],
@@ -164,7 +165,8 @@ function STORE_ROWS() {
     var note = "Tối đa " + max + " ký tự. " + field[1] + ".";
     if (field[0] === "url_nhan_don") note = "Để trống nếu chưa gắn Google Sheet. Nếu điền thì phải là URL https, tối đa " + max + " ký tự.";
     if (field[0] === "link_shopee") note = "Một link cho cả gian hàng. Mọi nút Shopee trên web mở URL này. Bắt đầu bằng https://";
-    return [field[0], seed.store[field[0]], note];
+    if (field[0] === "anh") note = "Tên file ảnh cửa hàng trong thư mục images. Ví dụ she-cua-hang.jpg. Hiện trên trang danh mục. Để trống nếu chưa có. Không ghi đường dẫn.";
+    return [field[0], seed.store[field[0]] == null ? "" : seed.store[field[0]], note];
   });
 }
 

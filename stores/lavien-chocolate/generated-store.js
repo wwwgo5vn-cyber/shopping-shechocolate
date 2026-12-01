@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "LAVIE'N Chocolate",
   "kind": "Cửa hàng sô-cô-la",
   "area": "An Hải, Đà Nẵng",
-  "about": "",
-  "image": ""
+  "about": "LAVIE’N Chocolate là cửa hàng socola tọa lạc tại số 106 Hồ Nghinh, phường An Hải, thành phố Đà Nẵng. Với định hướng mang đến những trải nghiệm ngọt ngào và tinh tế, LAVIE’N Chocolate là điểm đến dành cho những ai yêu thích hương vị socola và tìm kiếm món quà ý nghĩa. Cửa hàng phù hợp với nhu cầu lựa chọn socola để thưởng thức, dành tặng người thân, bạn bè hoặc trao gửi tình cảm trong những dịp đặc biệt. Nằm trên tuyến đường Hồ Nghinh, khu vực thuận tiện cho cả người dân địa phương và du khách, LAVIE’N Chocolate góp phần mang đến thêm lựa chọn mua sắm tại thành phố biển Đà Nẵng, nơi những món quà socola có thể trở thành lời nhắn gửi yêu thương.",
+  "image": "lavien.jpg"
 };
 window.SHE_LABELS.categories = {
   "qua": "Quà demo"

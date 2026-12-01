@@ -8,22 +8,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/constants/tokens.css?v=6" />
-    <link rel="stylesheet" href="/css/visit.css?v=14" />
-    <link rel="stylesheet" href="/css/intro.css?v=6" />
+    <link rel="stylesheet" href="/constants/tokens.css?v=7" />
+    <link rel="stylesheet" href="/css/visit.css?v=18" />
+    <link rel="stylesheet" href="/css/intro.css?v=10" />
   </head>
   <body>
     <article class="intro">
       <header class="intro-bar">
-        <a class="visit-brand" href="/"><img class="visit-flag" src="/images/co-viet-nam.svg" alt="Cờ Việt Nam"><span>Visit Da Nang</span></a>
+        <div class="visit-brand-row">
+          <a class="visit-brand" href="/"><img class="visit-flag" src="/images/co-viet-nam.svg" alt="Cờ Việt Nam"><span>Visit Da Nang</span></a>
+          <button class="save-link" type="button" data-action="save-link" aria-label="Lưu link Visit Da Nang để dùng khi đi du lịch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.4L6 20V5.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Lưu</span></button>
+        </div>
         <a href="/marts.html">Về danh sách cửa hàng</a>
       </header>
       <main class="intro-body">
-        <figure class="intro-photo"></figure>
+        <figure class="intro-photo"><img src="/images/vigift.jpg" alt="Vigift - Đặc Sản Quà Đà Nẵng"></figure>
         <p class="intro-kicker">Quà đặc sản · An Hải, Đà Nẵng</p>
         <h1>Vigift - Đặc Sản Quà Đà Nẵng</h1>
         <p class="intro-lead">Đặc sản quà Đà Nẵng, 72 Võ Văn Kiệt, An Hải.</p>
-        <section class="intro-about"><h2>Giới thiệu</h2><p>Vigift là cửa hàng đặc sản quà Đà Nẵng tại 72 Võ Văn Kiệt, phường An Hải.</p><p>Trên kệ có cà phê, sô-cô-la và set quà. Mỗi món ở dưới ghi tên, một câu mô tả và giá, để bạn xem trước khi ghé.</p><p>Trang này chỉ để giới thiệu. Muốn mua, mở Google Maps và đến cửa hàng.</p></section>
+        <section class="intro-about"><h2>Giới thiệu</h2><p>Vigift – Đặc Sản Quà Đà Nẵng là cửa hàng chuyên cung cấp đặc sản và quà tặng địa phương, tọa lạc tại số 72 Võ Văn Kiệt, phường An Hải, thành phố Đà Nẵng, Việt Nam. Với định hướng giới thiệu những hương vị và nét đẹp văn hóa miền Trung, Vigift là điểm mua sắm dành cho du khách muốn lựa chọn các món quà ý nghĩa sau chuyến đi. Cửa hàng mang đến nhiều lựa chọn như đặc sản Đà Nẵng, bánh kẹo, thực phẩm đóng gói và các sản phẩm làm quà cho gia đình, bạn bè hoặc đồng nghiệp. Nằm trên tuyến đường Võ Văn Kiệt, thuận tiện kết nối khu vực biển Mỹ Khê và trung tâm thành phố, Vigift là địa chỉ đáng tham khảo khi khám phá ẩm thực và đặc sản Đà Nẵng.</p></section>
         <p class="intro-note">Trang này giới thiệu cửa hàng và mặt hàng. Mua khi đến cửa hàng.</p>
         <p class="intro-address"><strong>Địa chỉ</strong><br>72 Võ Văn Kiệt, phường An Hải, Đà Nẵng</p>
         <a class="intro-map" href="https://www.google.com/maps/search/?api=1&amp;query=72%20V%C3%B5%20V%C4%83n%20Ki%E1%BB%87t%2C%20An%20H%E1%BA%A3i%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer">Google Maps</a>
@@ -32,5 +35,7 @@
       </main>
       <footer class="visit-foot"><strong>CÔNG TY TNHH CÁNH NÂU</strong><p>DKKD số: 3702214199, cấp tại Sở KH&amp;ĐT Tỉnh Bình Dương</p><p>Mã số thuế: 3702214199</p><p><a href="tel:+84903117271">0903.117.271</a></p><p>69 KDC Nam Thịnh, P. Dĩ An, TP. Hồ Chí Minh</p><p><a href="mailto:info@shechocolate.com.vn">info@shechocolate.com.vn</a></p></footer>
     </article>
+    <script src="/constants/visit-labels.js?v=15"></script>
+    <script src="/js/save-link.js?v=1"></script>
   </body>
 </html>

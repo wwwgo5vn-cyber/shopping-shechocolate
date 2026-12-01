@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "Phúc Linh",
   "kind": "Cửa hàng sân bay",
   "area": "Hòa Cường, Đà Nẵng",
-  "about": "",
-  "image": ""
+  "about": "PHÚC LINH là địa điểm mua sắm quà tặng và đặc sản Việt Nam với hai chi nhánh tại Sân bay Quốc tế Đà Nẵng và Sân bay Quốc tế Nội Bài, Hà Nội. Với vị trí thuận tiện ngay tại các sân bay lớn, PHÚC LINH mang đến lựa chọn mua sắm dành cho du khách trong nước và quốc tế trước mỗi chuyến bay. Đây là điểm dừng chân phù hợp để tìm kiếm những món quà ý nghĩa dành tặng người thân, bạn bè, đồng nghiệp hoặc đối tác sau hành trình khám phá Việt Nam. Sự hiện diện tại hai cửa ngõ hàng không quan trọng giúp PHÚC LINH tiếp cận đa dạng khách hàng, đồng thời góp phần giới thiệu những sản phẩm mang dấu ấn văn hóa Việt Nam đến du khách từ nhiều quốc gia trên thế giới.",
+  "image": "phuc-linh.jpg"
 };
 window.SHE_LABELS.categories = {
   "qua": "Quà demo"

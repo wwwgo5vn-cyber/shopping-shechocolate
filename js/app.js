@@ -346,12 +346,15 @@
     var brand = V.brand
       ? '<a class="visit-brand" href="' + esc(homeHref) + '" data-action="visit-home"><img class="visit-flag" src="' + esc(V.flagImage) + '" alt="' + esc(V.flag) + '"><span>' + esc(V.brand) + "</span></a>"
       : "";
+    var brandRow = brand
+      ? '<div class="visit-brand-row">' + brand + (window.VISIT_SAVE ? window.VISIT_SAVE.buttonHtml() : "") + "</div>"
+      : "";
     var search = state.searchOpen
       ? '<input id="search" class="search-input" type="search" placeholder="' + esc(L.header.searchPlaceholder) + '" value="' + esc(state.query) + '" />'
       : "";
     return (
       '<header class="topbar' + (state.searchOpen ? " is-search" : "") + '">' +
-      brand +
+      brandRow +
       search +
       '<button class="icon-btn" type="button" data-action="search" aria-label="' + esc(state.searchOpen ? L.header.clearSearch : L.header.search) + '">' +
       icon(state.searchOpen ? "close" : "search") + "</button>" +
@@ -614,6 +617,7 @@
     if (target.tagName === "A") event.preventDefault();
     var action = target.getAttribute("data-action");
     if (action === "overlay" && event.target !== target) return;
+    if (action === "save-link") return;
 
     if (action === "visit-home") {
       var fromHome = new URLSearchParams(window.location.search).get("from");
@@ -757,6 +761,10 @@
     if (action === "search" && state.searchOpen) {
       var searchBox = document.getElementById("search");
       if (searchBox) searchBox.focus();
+    }
+    if (!isDesktop() && (action === "open" || action === "close-detail" || action === "add")) {
+      var focusPane = document.querySelector(action === "open" ? ".detail-layer" : ".menu-col");
+      if (focusPane) focusPane.scrollIntoView({ block: "start" });
     }
   });
 

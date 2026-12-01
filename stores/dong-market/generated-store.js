@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "Đông Market",
   "kind": "Cửa hàng",
   "area": "Sơn Trà, Đà Nẵng",
-  "about": "",
-  "image": ""
+  "about": "Đông Market là cửa hàng mua sắm đặc sản và quà lưu niệm tọa lạc tại số 80 Dương Tự Minh, Sơn Trà, Đà Nẵng. Với không gian mua sắm tiện nghi, cửa hàng mang đến nhiều lựa chọn như đặc sản Việt Nam, bánh kẹo, thực phẩm đóng gói, đồ lưu niệm và các món quà dành cho người thân, bạn bè. Đông Market là điểm dừng chân phù hợp cho du khách trong nước và quốc tế muốn tìm kiếm những sản phẩm mang dấu ấn văn hóa Việt Nam. Nằm tại khu vực Sơn Trà, cửa hàng thuận tiện để kết hợp mua sắm trong hành trình khám phá thành phố biển Đà Nẵng. Đông Market hướng đến trải nghiệm mua sắm thoải mái, giúp khách hàng dễ dàng lựa chọn những món quà ý nghĩa sau chuyến du lịch.",
+  "image": "dong-market.jpg"
 };
 window.SHE_LABELS.categories = {
   "qua": "Quà demo"

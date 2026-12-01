@@ -3,8 +3,8 @@ window.SHE_LABELS.store = {
   "name": "Minimart Vini",
   "kind": "Minimart",
   "area": "Hội An, Đà Nẵng",
-  "about": "",
-  "image": ""
+  "about": "Minimart Vini (Vini Mart) là cửa hàng tiện lợi tọa lạc tại số 37 Nguyễn Phúc Chu, phường Hội An, thành phố Đà Nẵng, Việt Nam. Nằm trong khu vực phố cổ Hội An, cửa hàng là điểm mua sắm thuận tiện dành cho người dân địa phương và du khách trong nước, quốc tế. Với mô hình minimart, Vini Mart hướng đến nhu cầu mua sắm nhanh các mặt hàng thiết yếu, thực phẩm, đồ uống và sản phẩm phục vụ sinh hoạt hằng ngày. Vị trí gần những tuyến phố du lịch giúp khách hàng dễ dàng ghé thăm trong hành trình khám phá Hội An. Minimart Vini mang đến thêm lựa chọn mua sắm tiện lợi, phù hợp cho du khách muốn tìm kiếm những sản phẩm cần thiết hoặc quà mang về sau chuyến đi.",
+  "image": "minimart.jpg"
 };
 window.SHE_LABELS.categories = {
   "qua": "Quà demo"

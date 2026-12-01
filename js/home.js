@@ -39,7 +39,9 @@
 
   app.innerHTML =
     '<div class="visit home">' +
-    '<header class="visit-bar"><strong class="visit-brand"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></strong></header>" +
+    '<header class="visit-bar"><div class="visit-brand-row"><strong class="visit-brand"><img class="visit-flag" src="' + esc(L.flagImage) + '" alt="' + esc(L.flag) + '"><span>' + esc(L.brand) + "</span></strong>" +
+    (window.VISIT_SAVE ? window.VISIT_SAVE.buttonHtml() : "") +
+    "</div></header>" +
     '<main class="visit-body">' +
     '<figure class="home-photo"><img src="' + esc(homeImage) + '" alt="' + esc(L.homeImageAlt) + '"></figure>' +
     '<p class="visit-kicker">' + esc(L.kicker) + "</p>" +

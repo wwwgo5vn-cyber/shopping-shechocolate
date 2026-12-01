@@ -11,6 +11,8 @@
   --color-line: #ededed;
   --color-line-strong: #e2e2e2;
   --color-inverse: #ffffff;
+  --color-on-brand-soft: rgba(255, 255, 255, 0.12);
+  --color-on-brand-line: rgba(255, 255, 255, 0.34);
   --color-selected: #161616;
   --color-selected-ink: #ffffff;
   --color-star: #f5a623;
