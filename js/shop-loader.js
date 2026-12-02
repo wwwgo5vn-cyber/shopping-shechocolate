@@ -65,7 +65,7 @@
   load(place.storeData + "?v=6").then(function () {
     return load(place.catalog + "?v=6");
   }).then(function () {
-    return load("/js/app.js?v=14");
+    return load("/js/app.js?v=15");
   }).catch(function () {
     shell(place.name, '<p class="visit-lead">' + esc(L.shopSoonBody) + "</p>");
   });

@@ -26,7 +26,7 @@
     cart: [],
     toast: "",
     pulsePacks: false,
-    form: { name: "", phone: "", address: "", note: "" },
+    form: { name: "", phone: "", address: "", note: "", consent: false },
     formError: "",
     sending: false,
     keepDetailScroll: false,
@@ -530,6 +530,7 @@
         '<label class="field">' + esc(L.fieldPhone) + '<input id="field-phone" inputmode="tel" value="' + esc(state.form.phone) + '" data-field="phone"></label>' +
         '<label class="field">' + esc(L.fieldAddress) + '<input id="field-address" value="' + esc(state.form.address) + '" data-field="address"></label>' +
         '<label class="field">' + esc(L.fieldNote) + '<textarea id="field-note" placeholder="' + esc(L.fieldNotePlaceholder) + '" data-field="note">' + esc(state.form.note) + "</textarea></label>" +
+        '<label class="consent"><input id="field-consent" type="checkbox" data-field="consent"' + (state.form.consent ? " checked" : "") + '><span>' + esc(L.fieldConsent) + "</span></label>" +
         (state.formError ? '<p class="form-error">' + esc(state.formError) + "</p>" : "") +
         '<button class="primary" type="button" data-action="place"' + (state.sending ? " disabled" : "") + ">" + esc(state.sending ? L.orderSending : L.placeOrder) + "</button>";
     } else if (!state.cart.length) {
@@ -700,6 +701,7 @@
       var phone = state.form.phone.replace(/\D/g, "");
       if (!state.form.name.trim() || !phone || !state.form.address.trim()) state.formError = L.required;
       else if (!/^\d{9,11}$/.test(phone)) state.formError = L.phoneInvalid;
+      else if (!state.form.consent) state.formError = L.consentRequired;
       else {
         var summary = cartSummary();
         var summaryText = state.cart.map(function (line) {
@@ -713,6 +715,8 @@
           phone: phone,
           address: state.form.address.trim(),
           note: state.form.note.trim(),
+          consent: true,
+          consentAt: new Date().toISOString(),
           items: state.cart.map(function (line) {
             var product = productById(line.id);
             var amount = unitTimes(product, line.pack);
@@ -733,7 +737,7 @@
           state.cart = [];
           state.cartOpen = false;
           state.checkoutOpen = false;
-          state.form = { name: "", phone: "", address: "", note: "" };
+          state.form = { name: "", phone: "", address: "", note: "", consent: false };
           render();
         }
         if (!webhook) {
@@ -768,6 +772,13 @@
     }
   });
 
+  function syncFormField(field) {
+    var key = field.getAttribute("data-field");
+    if (!key) return;
+    if (field.type === "checkbox") state.form[key] = field.checked;
+    else state.form[key] = field.value;
+  }
+
   app.addEventListener("input", function (event) {
     var field = event.target;
     if (field.id === "search") {
@@ -775,9 +786,11 @@
       render();
       return;
     }
-    if (field.getAttribute("data-field")) {
-      state.form[field.getAttribute("data-field")] = field.value;
-    }
+    syncFormField(field);
+  });
+
+  app.addEventListener("change", function (event) {
+    syncFormField(event.target);
   });
 
   document.addEventListener("keydown", function (event) {
